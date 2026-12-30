@@ -19,9 +19,9 @@ Item {
         if (mirror.holidayPlace)
             out.push({ extra: "holidays", name: qsTr("Holidays"), note: mirror.holidayPlace, color: "" + Theme.danger, hidden: !mirror.holidays });
         if (mirror.birthdays.there)
-            out.push({ extra: "birthdays", name: qsTr("Birthdays"), note: "Vitro Contacts", color: "#ec4899", hidden: !mirror.birthdays.shown });
+            out.push({ extra: "birthdays", name: qsTr("Birthdays"), note: "Waldrich Contacts", color: "#ec4899", hidden: !mirror.birthdays.shown });
         if (mirror.tasks.state)
-            out.push({ extra: "tasks", name: qsTr("Tasks"), note: "Vitro Tasks", color: "" + Theme.good, hidden: !mirror.tasks.shown });
+            out.push({ extra: "tasks", name: qsTr("Tasks"), note: "Waldrich Tasks", color: "" + Theme.good, hidden: !mirror.tasks.shown });
         const some = mirror.tasks.undated;
         if (some.length)
             out.push({ head: qsTr("Tasks for some day") }, ...some);

@@ -39,7 +39,7 @@ Window {
         for (const one of (state.notices ?? []).filter(n => n.kind !== "refused" || !(state.refused ?? []).length))
             out.push({ text: Say.notice(one), actions: [], close: act("ClearNotice", [one.id]) });
         if (mirror.tasks.shown && (mirror.tasks.state === "stopped" || mirror.tasks.state === "silent"))
-            out.push({ text: mirror.tasks.state === "stopped" ? qsTr("Vitro Tasks isn't running, so its tasks aren't here.") : qsTr("Vitro Tasks doesn't answer. Its tasks here may be old."), actions: [{ name: mirror.tasks.state === "stopped" ? qsTr("Start it") : qsTr("Try again"), act: () => mirror.tasks.state === "stopped" ? mirror.tasks.start() : mirror.tasks.refresh() }, { name: qsTr("Hide the tasks"), act: () => mirror.tasks.shown = false }] });
+            out.push({ text: mirror.tasks.state === "stopped" ? qsTr("Waldrich Tasks isn't running, so its tasks aren't here.") : qsTr("Waldrich Tasks doesn't answer. Its tasks here may be old."), actions: [{ name: mirror.tasks.state === "stopped" ? qsTr("Start it") : qsTr("Try again"), act: () => mirror.tasks.state === "stopped" ? mirror.tasks.start() : mirror.tasks.refresh() }, { name: qsTr("Hide the tasks"), act: () => mirror.tasks.shown = false }] });
         if (mirror.cut)
             out.push({ text: qsTr("There are too many events here to show all of them."), actions: [] });
         return out;
@@ -47,7 +47,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: heading + " — Vitro Calendar"
+    title: heading + " — Calendar"
     width: 1120
     height: 740
     minimumWidth: 340
@@ -122,7 +122,7 @@ Window {
         const start = from ?? (on === mirror.today ? Math.min(1380, Math.floor(minute / 60) * 60 + 60) : 540), usual = state.settings.remind;
         event.show({ title: title, start: mirror.later(on + "T00:00", start), end: mirror.later(on + "T00:00", to ?? start + 60), allDay: false, calendar: state.settings.calendar, reminders: usual >= 0 ? [usual] : [] });
     }
-    // ---- Tasks, of Vitro Tasks
+    // ---- Tasks, of Waldrich Tasks
     readonly property string ofTasks: "tasks" // what undo is about
     function createTask(on, time, title) {
         if (mirror.tasks.fine)
@@ -215,7 +215,7 @@ Window {
         if (one.task)
             return menu([{ name: one.done ? qsTr("Mark as not done") : qsTr("Mark as done"), glyph: "check-circle", act: () => done(one) }, { name: qsTr("Edit"), glyph: "edit", act: () => look(one) },
                 { name: qsTr("Today"), glyph: "today", off: one.date === mirror.today, line: true, act: () => plan(one, mirror.today) }, { name: qsTr("Tomorrow"), glyph: "chevron-right", act: () => plan(one, mirror.shift(mirror.today, 1)) }, { name: qsTr("Without a day"), glyph: "close", off: !one.date, act: () => plan(one, "", "") },
-                { name: qsTr("Open in Vitro Tasks"), glyph: "open-in-new", line: true, act: () => mirror.tasks.open(one.task) }, { name: qsTr("Delete"), glyph: "delete", danger: true, act: () => remove(one) }], at);
+                { name: qsTr("Open in Waldrich Tasks"), glyph: "open-in-new", line: true, act: () => mirror.tasks.open(one.task) }, { name: qsTr("Delete"), glyph: "delete", danger: true, act: () => remove(one) }], at);
         menu([{ name: one.readOnly ? qsTr("Open") : qsTr("Edit"), glyph: one.readOnly ? "event" : "edit", act: () => look(one) },
             ...(one.link ? [{ name: qsTr("Join the meeting"), glyph: "videocam", act: () => mirror.visit(one.link) }] : []),
             { name: qsTr("Delete"), glyph: "delete", danger: true, line: true, off: !!one.readOnly, act: () => remove(one) }], at);

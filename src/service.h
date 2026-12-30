@@ -7,13 +7,13 @@
 
 #include <QDBusContext>
 
-// The calendars on the session bus, for the window and for other programs, like Dynamic Island.
+// The calendars on the session bus, for the window and for other programs, like Waldrich Island.
 // What it answers to a change is already on the disk; if it couldn't be written it answers with an error, and nothing changed.
 // Times are the ones of the clock here (2026-12-24T09:30); `at` and `until` are the same as ms since 1970.
 class Service : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroCalendar")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Calendar")
 
 public:
     Service(Store *store, Clock *clock, Secrets *secrets, Teller *teller, const Google::Places &places = {}, QObject *parent = nullptr);

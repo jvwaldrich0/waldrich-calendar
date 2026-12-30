@@ -21,7 +21,7 @@ Sheet {
     onDismissed: app.rest()
 
     function save(calendar) {
-        const name = (app.state.calendars ?? []).find(c => c.id === calendar)?.name.replace(/[\/\\:*?"<>|\x00-\x1f]/g, "") || "vitro-calendar";
+        const name = (app.state.calendars ?? []).find(c => c.id === calendar)?.name.replace(/[\/\\:*?"<>|\x00-\x1f]/g, "") || "waldrich-calendar";
         out.active = true;
         out.item.calendar = calendar;
         out.item.selectedFile = documents + "/" + encodeURIComponent(name + "-" + app.mirror.today) + ".ics";

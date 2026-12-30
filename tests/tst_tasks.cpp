@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The tasks of Vitro Tasks, with its real service, on a bus and in a folder of their own.
-// VITRO_TASKSD=path/to/vitro-tasksd tst_tasks; without it there is nothing to test with.
+// The tasks of Waldrich Tasks, with its real service, on a bus and in a folder of their own.
+// WALDRICH_TASKSD=path/to/waldrich-tasksd tst_tasks; without it there is nothing to test with.
 #include "tasks.h"
 
 #include <QCoreApplication>
@@ -22,7 +22,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString Name = u"io.github.jvwaldrich0.VitroTasks"_s, Path = u"/Tasks"_s;
+const QString Name = u"lu.waldrich.Tasks"_s, Path = u"/Tasks"_s;
 QString home, service; // where its data is, and the file that lets the bus start it
 
 QString day(int ahead) { return QDate::currentDate().addDays(ahead).toString(Qt::ISODate); }
@@ -32,7 +32,7 @@ QString day(int ahead) { return QDate::currentDate().addDays(ahead).toString(Qt:
 class Bad : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroTasks")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Tasks")
 public:
     QString state = u"{\"tasks\":[{\"id\":\"a\",\"text\":\"Bread\",\"date\":\"\",\"project\":\"inbox\"}],\"projects\":[]}"_s;
     bool quiet = false;
@@ -56,7 +56,7 @@ class TstTasks : public QObject
     Q_OBJECT
     std::unique_ptr<Tasks> tasks;
 
-    static QDBusConnection other() // another program, like the window of Vitro Tasks
+    static QDBusConnection other() // another program, like the window of Waldrich Tasks
     {
         static const QDBusConnection one = QDBusConnection::connectToBus(qEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS"), u"other"_s);
         return one;
@@ -82,13 +82,13 @@ class TstTasks : public QObject
         if (there) {
             QFile file(service);
             QVERIFY(file.open(QIODevice::WriteOnly));
-            file.write("[D-BUS Service]\nName=" + Name.toLatin1() + "\nExec=" + qgetenv("VITRO_TASKSD") + "\n");
+            file.write("[D-BUS Service]\nName=" + Name.toLatin1() + "\nExec=" + qgetenv("WALDRICH_TASKSD") + "\n");
         }
         other().call(QDBusMessage::createMethodCall(u"org.freedesktop.DBus"_s, u"/org/freedesktop/DBus"_s, u"org.freedesktop.DBus"_s, u"ReloadConfig"_s));
     }
     static QJsonObject kept(const QString &id) // on the disk
     {
-        QFile file(home + u"/data/vitro-tasks/tasks.json"_s);
+        QFile file(home + u"/data/waldrich-tasks/tasks.json"_s);
         if (!file.open(QIODevice::ReadOnly))
             return {};
         const auto all = QJsonDocument::fromJson(file.readAll())["tasks"_L1].toArray();
@@ -300,7 +300,7 @@ private Q_SLOTS:
     {
         const QString id = put({{u"text"_s, u"Stamps"_s}, {u"date"_s, day(1)}});
         QTRY_VERIFY(!shown(u"Stamps"_s).isEmpty());
-        const QString folder = home + u"/data/vitro-tasks"_s;
+        const QString folder = home + u"/data/waldrich-tasks"_s;
         QVERIFY(QFile::setPermissions(folder, QFile::ReadOwner | QFile::ExeOwner));
         const QString problem = wait([&](auto then) { tasks->change(id, {{u"date"_s, day(5)}}, then); });
         QVERIFY(QFile::setPermissions(folder, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
@@ -349,7 +349,7 @@ private Q_SLOTS:
         for (int i = 0; i < 5000; ++i)
             all << QJsonObject{{u"id"_s, QString::number(i)}, {u"text"_s, u"Task %1"_s.arg(i)}, {u"project"_s, u"inbox"_s}, {u"date"_s, i % 3 ? day(i % 400) : QString()}};
         end();
-        QFile file(home + u"/data/vitro-tasks/tasks.json"_s);
+        QFile file(home + u"/data/waldrich-tasks/tasks.json"_s);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write(QJsonDocument(QJsonObject{{u"tasks"_s, all}, {u"projects"_s, QJsonArray()}}).toJson());
         file.close();
@@ -367,8 +367,8 @@ private Q_SLOTS:
 
 int main(int argc, char *argv[])
 {
-    if (qEnvironmentVariableIsEmpty("VITRO_TASKSD")) {
-        qInfo("VITRO_TASKSD isn't set: there is no service to test with");
+    if (qEnvironmentVariableIsEmpty("WALDRICH_TASKSD")) {
+        qInfo("WALDRICH_TASKSD isn't set: there is no service to test with");
         return 77;
     }
     // never the bus or the folders of the person: those have their real tasks
@@ -385,7 +385,7 @@ int main(int argc, char *argv[])
     qputenv("HOME", home.toLocal8Bit());
     qputenv("XDG_DATA_HOME", home.toLocal8Bit() + "/data");
     qputenv("XDG_CONFIG_HOME", home.toLocal8Bit() + "/config");
-    qputenv("VITRO_TASKS_SERVER", "http://127.0.0.1:1/");
+    qputenv("WALDRICH_TASKS_SERVER", "http://127.0.0.1:1/");
     QProcess bus;
     bus.start(u"dbus-daemon"_s, {u"--config-file="_s + config.fileName(), u"--print-address"_s, u"--nofork"_s});
     if (!bus.waitForReadyRead(5000))

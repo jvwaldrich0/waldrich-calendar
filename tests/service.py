@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The service from outside, with the real clock, on a bus and in a folder of its own, with a desktop that is made up.
 It makes no sound and shows nothing. Needs python-gobject.
-usage: service.py path/to/vitro-calendard"""
+usage: service.py path/to/waldrich-calendard"""
 import atexit, datetime, json, os, pathlib, random, shutil, signal, sqlite3, subprocess, sys, tempfile, time
 
-daemon, app = os.path.abspath(sys.argv[1]), "io.github.jvwaldrich0.VitroCalendar"
-if "VITRO_CALENDAR_HOME" not in os.environ:
+daemon, app = os.path.abspath(sys.argv[1]), "lu.waldrich.Calendar"
+if "WALDRICH_CALENDAR_HOME" not in os.environ:
     # nothing of the person's session goes in: neither its bus, nor its keyring, nor its systemd
-    home = tempfile.mkdtemp(prefix="vitro-calendar-")
+    home = tempfile.mkdtemp(prefix="waldrich-calendar-")
     clean = {"PATH": os.environ["PATH"], "HOME": home, "XDG_DATA_HOME": home + "/data", "XDG_CONFIG_HOME": home + "/config", "XDG_DATA_DIRS": home, "XDG_RUNTIME_DIR": home,
-             "QT_FORCE_STDERR_LOGGING": "1", "VITRO_CALENDAR_HOME": home, "LC_ALL": os.environ.get("LC_ALL", "C.UTF-8"), **({"TZ": os.environ["TZ"]} if "TZ" in os.environ else {})}
+             "QT_FORCE_STDERR_LOGGING": "1", "WALDRICH_CALENDAR_HOME": home, "LC_ALL": os.environ.get("LC_ALL", "C.UTF-8"), **({"TZ": os.environ["TZ"]} if "TZ" in os.environ else {})}
     # a bus that starts no other program
     pathlib.Path(home, "bus.conf").write_text(f'''<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
 <busconfig><type>session</type><listen>unix:dir={home}</listen><policy context="default"><allow send_destination="*" eavesdrop="true"/><allow eavesdrop="true"/><allow own="*"/></policy></busconfig>''')
@@ -20,8 +20,8 @@ if "VITRO_CALENDAR_HOME" not in os.environ:
 
 from gi.repository import Gio, GLib  # noqa: E402
 
-home = pathlib.Path(os.environ["VITRO_CALENDAR_HOME"])
-kept = home / "data/vitro-calendar/calendar.db"
+home = pathlib.Path(os.environ["WALDRICH_CALENDAR_HOME"])
+kept = home / "data/waldrich-calendar/calendar.db"
 log = open(home / "log", "w+")
 bus = Gio.bus_get_sync(Gio.BusType.SESSION)
 loop = GLib.MainContext.default()

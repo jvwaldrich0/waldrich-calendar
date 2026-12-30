@@ -594,7 +594,7 @@ QByteArray Edit::create(const Wish &wish, const QTimeZone &local, qint64 now, QS
 {
     if (!wish.timed && problem->isEmpty())
         *problem = QCoreApplication::translate("Edit", "The date or the time isn't right.");
-    Part calendar{"VCALENDAR", {{"VERSION:2.0"}, {"PRODID:-//Vitro//Vitro Calendar " APP_VERSION "//EN"}}, {}};
+    Part calendar{"VCALENDAR", {{"VERSION:2.0"}, {"PRODID:-//Waldrich//Calendar " APP_VERSION "//EN"}}, {}};
     Part event{"VEVENT", {Line::text("UID", newUid()), {"DTSTAMP:" + stampUtc(now)}, {"CREATED:" + stampUtc(now)}, {"LAST-MODIFIED:" + stampUtc(now)}}, {}};
     Civil start = 0;
     const When like = setTimes(event, wish, {}, local, &start);

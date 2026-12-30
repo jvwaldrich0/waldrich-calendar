@@ -72,7 +72,7 @@ QtObject {
     function name(text) { return "“" + (text || qsTr("Untitled")) + "”"; }
     function notice(one) {
         return ({ recovered: one.day ? qsTr("The file with your calendars was damaged. This is the copy of %1: see if everything is there.").arg(mirror.write(one.day, "short")) : qsTr("The file with your calendars was damaged. Its second copy is in use, and nothing should be missing."),
-            lost: qsTr("The file with your calendars was damaged, and there was no copy yet. It is still in the folder of Vitro Calendar."),
+            lost: qsTr("The file with your calendars was damaged, and there was no copy yet. It is still in the folder of Calendar."),
             back: qsTr("%1 was deleted here, but changed on the server after that. It is back.").arg(name(one.title)),
             kept: qsTr("%1 was deleted on the server, but changed here. It was kept, and goes back to the server.").arg(name(one.title)),
             refused: qsTr("The server didn't accept %1. %2").arg(name(one.title)).arg(one.problem ?? ""),

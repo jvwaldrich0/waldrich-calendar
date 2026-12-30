@@ -655,8 +655,8 @@
     <message>
         <location filename="../src/google.cpp" line="153"/>
         <location filename="../src/google.cpp" line="156"/>
-        <source>This isn&apos;t the answer that Vitro Calendar waits for.</source>
-        <translation>Esta no es la respuesta que espera Vitro Calendar.</translation>
+        <source>This isn&apos;t the answer that Waldrich Calendar waits for.</source>
+        <translation>Esta no es la respuesta que espera Waldrich Calendar.</translation>
     </message>
     <message>
         <location filename="../src/google.cpp" line="157"/>
@@ -665,8 +665,8 @@
     </message>
     <message>
         <location filename="../src/google.cpp" line="157"/>
-        <source>You can close this page and go back to Vitro Calendar.</source>
-        <translation>Puedes cerrar esta página y volver a Vitro Calendar.</translation>
+        <source>You can close this page and go back to Waldrich Calendar.</source>
+        <translation>Puedes cerrar esta página y volver a Waldrich Calendar.</translation>
     </message>
     <message>
         <location filename="../src/google.cpp" line="166"/>
@@ -721,8 +721,8 @@
     </message>
     <message>
         <location filename="../qml/GoogleSheet.qml" line="70"/>
-        <source>Your browser opens, and Google asks if Vitro Calendar may see and change your calendars.</source>
-        <translation>Se abre el navegador, y Google pregunta si Vitro Calendar puede ver y cambiar tus calendarios.</translation>
+        <source>Your browser opens, and Google asks if Waldrich Calendar may see and change your calendars.</source>
+        <translation>Se abre el navegador, y Google pregunta si Waldrich Calendar puede ver y cambiar tus calendarios.</translation>
     </message>
     <message>
         <location filename="../qml/GoogleSheet.qml" line="71"/>
@@ -1168,8 +1168,8 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="218"/>
-        <source>Open in Vitro Tasks</source>
-        <translation>Abrir en Vitro Tasks</translation>
+        <source>Open in Waldrich Tasks</source>
+        <translation>Abrir en Waldrich Tasks</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="219"/>
@@ -1196,13 +1196,13 @@
     </message>
     <message>
         <location filename="../qml/Main.qml" line="42"/>
-        <source>Vitro Tasks isn&apos;t running, so its tasks aren&apos;t here.</source>
-        <translation>Vitro Tasks no está en marcha, así que sus tareas no están aquí.</translation>
+        <source>Waldrich Tasks isn&apos;t running, so its tasks aren&apos;t here.</source>
+        <translation>Waldrich Tasks no está en marcha, así que sus tareas no están aquí.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="42"/>
-        <source>Vitro Tasks doesn&apos;t answer. Its tasks here may be old.</source>
-        <translation>Vitro Tasks no responde. Sus tareas aquí pueden ser antiguas.</translation>
+        <source>Waldrich Tasks doesn&apos;t answer. Its tasks here may be old.</source>
+        <translation>Waldrich Tasks no responde. Sus tareas aquí pueden ser antiguas.</translation>
     </message>
     <message>
         <location filename="../qml/Main.qml" line="42"/>
@@ -1794,8 +1794,8 @@
     </message>
     <message>
         <location filename="../qml/Say.qml" line="75"/>
-        <source>The file with your calendars was damaged, and there was no copy yet. It is still in the folder of Vitro Calendar.</source>
-        <translation>El archivo con tus calendarios estaba dañado, y aún no había copia. Sigue en la carpeta de Vitro Calendar.</translation>
+        <source>The file with your calendars was damaged, and there was no copy yet. It is still in the folder of Waldrich Calendar.</source>
+        <translation>El archivo con tus calendarios estaba dañado, y aún no había copia. Sigue en la carpeta de Waldrich Calendar.</translation>
     </message>
     <message>
         <location filename="../qml/Say.qml" line="76"/>
@@ -2052,8 +2052,8 @@
     </message>
     <message>
         <location filename="../qml/TaskSheet.qml" line="81"/>
-        <source>Open in Vitro Tasks</source>
-        <translation>Abrir en Vitro Tasks</translation>
+        <source>Open in Waldrich Tasks</source>
+        <translation>Abrir en Waldrich Tasks</translation>
     </message>
     <message>
         <location filename="../qml/TaskSheet.qml" line="82"/>
@@ -2070,28 +2070,28 @@
     </message>
     <message>
         <location filename="../src/tasks.cpp" line="226"/>
-        <source>Vitro Tasks didn&apos;t answer. What you see now is what it has.</source>
-        <translation>Vitro Tasks no respondió. Lo que ves ahora es lo que tiene.</translation>
+        <source>Waldrich Tasks didn&apos;t answer. What you see now is what it has.</source>
+        <translation>Waldrich Tasks no respondió. Lo que ves ahora es lo que tiene.</translation>
     </message>
     <message>
         <location filename="../src/tasks.cpp" line="226"/>
-        <source>Vitro Tasks doesn&apos;t answer. Look there whether this was changed.</source>
-        <translation>Vitro Tasks no responde. Mira allí si esto se cambió.</translation>
+        <source>Waldrich Tasks doesn&apos;t answer. Look there whether this was changed.</source>
+        <translation>Waldrich Tasks no responde. Mira allí si esto se cambió.</translation>
     </message>
     <message>
         <location filename="../src/tasks.cpp" line="230"/>
-        <source>Vitro Tasks didn&apos;t take this change. The task may be gone there.</source>
-        <translation>Vitro Tasks no aceptó este cambio. Puede que la tarea ya no esté allí.</translation>
+        <source>Waldrich Tasks didn&apos;t take this change. The task may be gone there.</source>
+        <translation>Waldrich Tasks no aceptó este cambio. Puede que la tarea ya no esté allí.</translation>
     </message>
     <message>
         <location filename="../src/tasks.cpp" line="319"/>
-        <source>Vitro Tasks doesn&apos;t answer.</source>
-        <translation>Vitro Tasks no responde.</translation>
+        <source>Waldrich Tasks doesn&apos;t answer.</source>
+        <translation>Waldrich Tasks no responde.</translation>
     </message>
     <message>
         <location filename="../src/tasks.cpp" line="330"/>
-        <source>Vitro Tasks couldn&apos;t be started.</source>
-        <translation>No se pudo iniciar Vitro Tasks.</translation>
+        <source>Waldrich Tasks couldn&apos;t be started.</source>
+        <translation>No se pudo iniciar Waldrich Tasks.</translation>
     </message>
 </context>
 <context>

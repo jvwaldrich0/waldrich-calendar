@@ -15,7 +15,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString Name = u"io.github.jvwaldrich0.VitroTasks"_s, Path = u"/Tasks"_s;
+const QString Name = u"lu.waldrich.Tasks"_s, Path = u"/Tasks"_s;
 constexpr int Long = 30; // minutes on the page of hours: a task has no end
 
 QString text(const QVariantMap &fields)
@@ -23,7 +23,7 @@ QString text(const QVariantMap &fields)
     return QString::fromUtf8(QJsonDocument(QJsonObject::fromVariantMap(fields)).toJson(QJsonDocument::Compact));
 }
 
-// The names that Todoist gives to colors, as Vitro Tasks shows them.
+// The names that Todoist gives to colors, as Waldrich Tasks shows them.
 QString tint(const QString &color)
 {
     static const QHash<QString, QString> colors{{u"berry_red"_s, u"#b8255f"_s}, {u"red"_s, u"#dc4c3e"_s}, {u"orange"_s, u"#c77100"_s}, {u"yellow"_s, u"#b29104"_s}, {u"olive_green"_s, u"#949c31"_s},
@@ -157,7 +157,7 @@ QVariantMap Tasks::show(const QJsonObject &one, const QString &today) const
 {
     const QString date = one["date"_L1].toString(), time = one["time"_L1].toString(), list = one["project"_L1].toString();
     const bool done = one["done"_L1].toBool(), overdue = !date.isEmpty() && !done && date < today, whole = time.isEmpty() || overdue;
-    const QString day = overdue ? today : date; // it waits today, as in Vitro Tasks
+    const QString day = overdue ? today : date; // it waits today, as in Waldrich Tasks
     QVariantMap out{{u"task"_s, one["id"_L1].toString()}, {u"title"_s, one["text"_L1].toString()}, {u"calendar"_s, u"tasks"_s}, {u"list"_s, list}, {u"date"_s, date}, {u"time"_s, time},
                     {u"done"_s, done}, {u"overdue"_s, overdue}, {u"repeats"_s, !one["repeat"_L1].toString().isEmpty()}, {u"repeat"_s, one["repeat"_L1].toString()}, {u"allDay"_s, whole}, {u"start"_s, day}, {u"end"_s, day}};
     for (const QVariant &each : m_lists)
@@ -182,7 +182,7 @@ QVariantList Tasks::dated(const QString &today) const
             if (one["gone"_L1].toBool() || !QDate::fromString(date, Qt::ISODate).isValid() || (!time.isEmpty() && !QTime::fromString(time, u"HH:mm"_s).isValid()))
                 continue;
             if (one["done"_L1].toBool() && (one["doneOn"_L1].toString() != today || !one["doneWith"_L1].toString().isEmpty()))
-                continue; // the ones of today can be taken back; the others are history, and Vitro Tasks has it
+                continue; // the ones of today can be taken back; the others are history, and Waldrich Tasks has it
             out << show(one.toObject(), today);
         }
     return out;
@@ -223,11 +223,11 @@ void Tasks::send(const QString &id, const QString &method, const QVariantList &a
         read([=, this](bool good) {
             m_busy.remove(id);
             if (!answered)
-                then(good ? tr("Vitro Tasks didn't answer. What you see now is what it has.") : tr("Vitro Tasks doesn't answer. Look there whether this was changed."));
+                then(good ? tr("Waldrich Tasks didn't answer. What you see now is what it has.") : tr("Waldrich Tasks doesn't answer. Look there whether this was changed."));
             else if (!problem.isEmpty())
                 then(problem);
             else if (good && !check(answer))
-                then(tr("Vitro Tasks didn't take this change. The task may be gone there."));
+                then(tr("Waldrich Tasks didn't take this change. The task may be gone there."));
             else
                 then({}); // what it answered is on its disk, also when it ended right after that
         });
@@ -316,7 +316,7 @@ void Tasks::open(const QString &id)
 {
     ask(u"Show"_s, {id}, true, [this](const QDBusMessage &reply) {
         if (reply.type() == QDBusMessage::ErrorMessage)
-            Q_EMIT failed(tr("Vitro Tasks doesn't answer."));
+            Q_EMIT failed(tr("Waldrich Tasks doesn't answer."));
     });
 }
 
@@ -327,7 +327,7 @@ void Tasks::start()
     connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch] {
         watch->deleteLater();
         if (watch->isError())
-            Q_EMIT failed(tr("Vitro Tasks couldn't be started."));
+            Q_EMIT failed(tr("Waldrich Tasks couldn't be started."));
         else
             refresh();
     });

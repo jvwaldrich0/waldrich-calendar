@@ -28,12 +28,12 @@ Notifier::Notifier(QObject *parent)
 void Notifier::show(const QString &id, const Note &note, const std::function<void(bool)> &then)
 {
     auto call = QDBusMessage::createMethodCall(Name, Path, Name, u"Notify"_s);
-    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-vitro.calendar"_s}, {u"sound-name"_s, u"bell"_s}};
+    const QVariantMap hints{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}, {u"category"_s, u"x-waldrich.calendar"_s}, {u"sound-name"_s, u"bell"_s}};
     QStringList actions{u"default"_s, tr("Open")};
     if (!note.link.isEmpty())
         actions << u"join/"_s + id << tr("Join");
     actions << u"snooze/"_s + id << tr("Remind in 10 minutes");
-    call << u"Vitro Calendar"_s << 0u << QStringLiteral(APP_ID) << note.title << note.text.toHtmlEscaped() << actions << hints << 0; // until somebody closes it
+    call << u"Calendar"_s << 0u << QStringLiteral(APP_ID) << note.title << note.text.toHtmlEscaped() << actions << hints << 0; // until somebody closes it
     auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 10000), this);
     connect(watch, &QDBusPendingCallWatcher::finished, this, [=, this] {
         const QDBusPendingReply<uint> reply = *watch;

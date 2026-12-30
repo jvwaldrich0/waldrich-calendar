@@ -12,12 +12,12 @@
 
 class QDBusMessage;
 
-// The tasks of Vitro Tasks. Its service is the only one that keeps them: here is only what it said last, and every
+// The tasks of Waldrich Tasks. Its service is the only one that keeps them: here is only what it said last, and every
 // change is asked of it and then compared with what it has. Nothing counts as done because it was asked.
 class Tasks : public QObject
 {
     Q_OBJECT
-    // empty: Vitro Tasks isn't installed; fine; stopped: it is, but doesn't run; silent: it runs, and doesn't answer
+    // empty: Waldrich Tasks isn't installed; fine; stopped: it is, but doesn't run; silent: it runs, and doesn't answer
     Q_PROPERTY(QString state READ state NOTIFY changed)
     Q_PROPERTY(bool shown READ shown WRITE setShown NOTIFY changed)
     Q_PROPERTY(bool fine READ fine NOTIFY changed) // there and shown
@@ -49,7 +49,7 @@ public:
     Q_INVOKABLE void setDone(const QString &id, bool done, const QJSValue &then) { finish(id, done, call(then)); }
     Q_INVOKABLE void remove(const QString &id, const QJSValue &then) { drop(id, call(then)); }
     Q_INVOKABLE void undo(const QJSValue &then) { back(call(then)); }
-    Q_INVOKABLE void open(const QString &id); // in Vitro Tasks
+    Q_INVOKABLE void open(const QString &id); // in Waldrich Tasks
     Q_INVOKABLE void start();
     Q_INVOKABLE QVariantList find(const QString &words, const QString &today) const;
 
