@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 
-// A task of Vitro Tasks: what a calendar needs of it. The rest is there.
+// A task of Waldrich Tasks: what a calendar needs of it. The rest is there.
 Sheet {
     id: sheet
     required property var app
@@ -78,7 +78,7 @@ Sheet {
     buttons: [
         PillButton { primary: true; text: sheet.fresh ? qsTr("Create") : qsTr("Save"); onClicked: sheet.save() },
         PillButton { visible: sheet.fresh; text: qsTr("Cancel"); onClicked: sheet.dismiss() },
-        PillButton { visible: !sheet.fresh; glyph: "open-in-new"; text: qsTr("Open in Vitro Tasks"); onClicked: { sheet.tasks.open(sheet.task.task); sheet.dismiss(); } },
+        PillButton { visible: !sheet.fresh; glyph: "open-in-new"; text: qsTr("Open in Waldrich Tasks"); onClicked: { sheet.tasks.open(sheet.task.task); sheet.dismiss(); } },
         PillButton { visible: !sheet.fresh; danger: true; glyph: "delete"; text: qsTr("Delete"); onClicked: { sheet.open = false; sheet.app.remove(sheet.task); sheet.app.rest(); } }
     ]
     DatePopup { id: popup; parent: sheet; mirror: sheet.mirror; onClosed: title_.input.forceActiveFocus() }

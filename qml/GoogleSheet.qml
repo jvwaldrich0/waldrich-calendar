@@ -67,7 +67,7 @@ Sheet {
     component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: 12; linkColor: Theme.accent; onLinkActivated: link => sheet.app.mirror.visit(link); HoverHandler { enabled: parent.hoveredLink !== ""; cursorShape: Qt.PointingHandCursor } }
     Words {
         visible: sheet.step !== "waiting"
-        text: sheet.again ? qsTr("Your browser opens, and Google asks if Vitro Calendar may see and change your calendars.")
+        text: sheet.again ? qsTr("Your browser opens, and Google asks if Calendar may see and change your calendars.")
             : qsTr("Google only lets in programs that are registered, and here the registration is yours: a client ID of the type “Desktop app”, free. If you have one, choose the file that Google gave you. If not, <a href=\"%1\">make one at Google</a>, enable the <a href=\"%2\">Google Calendar API</a> and the <a href=\"%3\">CalDAV API</a> in the same project, and download its file.")
                 .arg("https://console.cloud.google.com/auth/overview/personal").arg("https://console.cloud.google.com/apis/library/calendar-json.googleapis.com").arg("https://console.cloud.google.com/apis/library/caldav.googleapis.com")
         textFormat: Text.StyledText

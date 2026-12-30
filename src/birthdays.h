@@ -4,11 +4,11 @@
 #include <QObject>
 #include <QVariantList>
 
-// The birthdays of the people in Vitro Contacts, only to look at: its service keeps them.
+// The birthdays of the people in Waldrich Contacts, only to look at: its service keeps them.
 class Birthdays : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(bool there READ there NOTIFY changed) // Vitro Contacts answered
+    Q_PROPERTY(bool there READ there NOTIFY changed) // Waldrich Contacts answered
     Q_PROPERTY(bool shown READ shown WRITE setShown NOTIFY changed)
 
 public:
@@ -18,7 +18,7 @@ public:
     void setShown(bool on);
     void load(const QString &from, const QString &to); // days, both included
     QVariantList dated() const; // [{person, title, allDay, start, end, calendar: "birthdays", color, readOnly}], like events
-    Q_INVOKABLE void open(double person); // in Vitro Contacts
+    Q_INVOKABLE void open(double person); // in Waldrich Contacts
 
 public Q_SLOTS:
     void refresh();

@@ -14,7 +14,7 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString Name = u"io.github.jvwaldrich0.VitroContacts"_s, Path = u"/Contacts"_s;
+const QString Name = u"lu.waldrich.Contacts"_s, Path = u"/Contacts"_s;
 }
 
 Birthdays::Birthdays(QObject *parent)

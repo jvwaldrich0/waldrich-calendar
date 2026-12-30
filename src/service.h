@@ -13,7 +13,7 @@
 class Service : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroCalendar")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Calendar")
 
 public:
     Service(Store *store, Clock *clock, Secrets *secrets, Teller *teller, const Google::Places &places = {}, QObject *parent = nullptr);

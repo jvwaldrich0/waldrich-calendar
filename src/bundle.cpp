@@ -39,7 +39,7 @@ Bundle::Events Bundle::split(const QByteArray &file)
                 return QString::fromLatin1(QCryptographicHash::hash(plain.bytes(), QCryptographicHash::Sha1).toHex());
             };
             if (uid.isEmpty())
-                uid = hash() + u"@vitro"_s;
+                uid = hash() + u"@waldrich"_s;
             if (const auto it = index.constFind(uid); it != index.constEnd() && !part.line("RECURRENCE-ID")) {
                 // two whole events with one name: the same one twice, or a program that doesn't know what a UID is
                 const QList<Part> &there = grouped[*it].parts;
@@ -86,7 +86,7 @@ Bundle::Events Bundle::split(const QByteArray &file)
 
 QByteArray Bundle::join(const QList<QByteArray> &events, const QString &name)
 {
-    QByteArray head = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Vitro//Vitro Calendar " APP_VERSION "//EN\r\n", zones, body;
+    QByteArray head = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Waldrich//Calendar " APP_VERSION "//EN\r\n", zones, body;
     if (!name.isEmpty())
         head += Part{"X", {Line::text("X-WR-CALNAME", name)}, {}}.bytes().sliced(9).chopped(7);
     QHash<QByteArray, QByteArray> known;

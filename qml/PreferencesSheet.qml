@@ -8,7 +8,7 @@ Sheet {
     glyph: "settings"
     light: true
     title: qsTr("Preferences")
-    subtitle: "Vitro Calendar " + Qt.application.version
+    subtitle: "Calendar " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
     component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: 12 }

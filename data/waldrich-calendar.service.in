@@ -1,12 +1,12 @@
 [Unit]
-Description=Vitro Calendar: keeps the calendars and reminds
+Description=Waldrich Calendar: keeps the calendars and reminds
 # whatever ends it, it comes back
 StartLimitIntervalSec=0
 
 [Service]
 Type=dbus
 BusName=@APP_ID@
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-calendard
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-calendard
 Restart=always
 RestartSec=1
 NoNewPrivileges=yes

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The birthdays of Vitro Contacts in the calendar, with an imitation of its service on a bus of their own.
+// The birthdays of Waldrich Contacts in the calendar, with an imitation of its service on a bus of their own.
 #include "mirror.h"
 
 #include <QCoreApplication>
@@ -12,13 +12,13 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-const QString Name = u"io.github.jvwaldrich0.VitroContacts"_s, Path = u"/Contacts"_s;
+const QString Name = u"lu.waldrich.Contacts"_s, Path = u"/Contacts"_s;
 }
 
 class Contacts : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroContacts")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Contacts")
 public:
     QString says = uR"([{"id":7,"name":"Ana %1","date":"2026-12-27","age":35},{"id":8,"name":"Clara","date":"2027-02-03"},{"id":9,"name":"Nobody","date":"soon"}])"_s;
     QStringList asked;
@@ -48,7 +48,7 @@ private Q_SLOTS:
         Mirror m;
         m.load(u"2026-12-01"_s, u"2026-12-31"_s);
         QTest::qWait(300);
-        QVERIFY(!m.birthdays()->there()); // without Vitro Contacts there is nothing of it
+        QVERIFY(!m.birthdays()->there()); // without Waldrich Contacts there is nothing of it
         QVERIFY(titles(m, day).isEmpty());
 
         auto other = QDBusConnection::connectToBus(qEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS"), u"other"_s);
