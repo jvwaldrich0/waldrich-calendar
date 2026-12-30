@@ -60,7 +60,7 @@ All your calendars come with their names and colors, and the ones that you can o
 
 - **Asked to sign in again every week?** Google ends the sign-in after 7 days when the project is of the type *External* and still *Testing*. In *Google Auth Platform → Audience*, choose *Publish app*, or use a project in Personal mode. What you change in the meantime waits, and isn't lost.
 - **An account of a company** can be refused by its administrator. Then choose *Only to read* while the browser is open.
-- Taking the account away gives the permission back to Google. That counts for the whole project: another program that uses the same client ID, like Dynamic Island, has to sign in again.
+- Taking the account away gives the permission back to Google. That counts for the whole project: another program that uses the same client ID, like Waldrich Island, has to sign in again.
 - Without any registration there is still the *secret address in iCal format*, in the settings of each calendar at Google: use it as *Calendar from an address*. It is read-only, and Google can take hours to show a change there.
 
 ## Tasks
@@ -96,9 +96,9 @@ claude mcp add --scope user waldrich-calendar -- ~/.local/bin/waldrich-calendard
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) shows these events beside its own, in its calendar and next events, each of them once, and the reminders appear there. A Google account that is signed in here isn't read a second time by the island. This is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/56), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows these events beside its own, in its calendar and next events, each of them once, and the reminders appear there. A Google account that is signed in here isn't read a second time by the island. This is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/56), not in a release yet.
 
 ## How light
 

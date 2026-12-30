@@ -3,7 +3,7 @@
 
 #include "bell.h"
 
-// Shows them as notifications of the desktop. Dynamic Island shows those too.
+// Shows them as notifications of the desktop. Waldrich Island shows those too.
 class Notifier : public Teller
 {
     Q_OBJECT
