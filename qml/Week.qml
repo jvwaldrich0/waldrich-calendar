@@ -8,15 +8,16 @@ Item {
     required property int days
     readonly property var mirror: app.mirror
     readonly property string first: days === 7 ? mirror.weekOf(app.day) : app.day
-    readonly property int gap: app.compact ? 42 : 54
+    readonly property int gap: Theme.px(app.compact ? 42 : 54)
     readonly property real cell: (width - gap - 8) / days
-    readonly property real hour: 50
+    readonly property real hour: Theme.px(50)
+    readonly property int row: 2 + Theme.px(21) // of what is over the days
     property bool tall: false // all that is over the days
     readonly property var bars: { mirror.stamp; return mirror.bars(first, days, false); }
     readonly property int lanes: bars.reduce((most, bar) => Math.max(most, bar.lane + 1), 0)
     readonly property int shown: tall || lanes <= 3 ? lanes : 2
-    readonly property int head: days === 1 ? 26 : 50
-    readonly property int holidays: { mirror.stamp; return [...Array(days).keys()].some(i => mirror.holiday(mirror.shift(first, i))) ? 16 : 0; }
+    readonly property int head: days === 1 ? Theme.px(26) : 5 + Theme.px(17) + Theme.px(28)
+    readonly property int holidays: { mirror.stamp; return [...Array(days).keys()].some(i => mirror.holiday(mirror.shift(first, i))) ? Theme.px(16) : 0; }
 
     function spot(x, y) { // for what comes from the side
         const column = Math.floor((x - gap) / cell);
@@ -41,11 +42,11 @@ Item {
             Accessible.role: Accessible.Button
             Accessible.name: page.mirror.write(iso, "long") + (holiday ? ", " + holiday : "")
             Accessible.onPressAction: page.app.open("day", iso)
-            Text { visible: page.days > 1; width: parent.width; y: 1; horizontalAlignment: Text.AlignHCenter; text: page.mirror.write(top.iso, "weekday"); color: top.now ? Theme.accent : Theme.dim; font.pixelSize: 11 }
-            Rectangle { visible: page.days > 1; anchors.horizontalCenter: parent.horizontalCenter; y: 17; width: 28; height: 28; radius: 14; antialiasing: true; color: top.now ? Theme.accent : press.containsMouse ? Theme.hover : top.iso === page.app.day ? Qt.alpha(Theme.accent, 0.18) : "transparent" }
-            Text { visible: page.days > 1; anchors.horizontalCenter: parent.horizontalCenter; y: 17; height: 28; verticalAlignment: Text.AlignVCenter; text: page.mirror.number(top.iso); color: top.now ? "#ffffff" : top.holiday ? Theme.danger : Theme.text; font.pixelSize: 15; font.weight: Font.DemiBold }
-            Text { visible: page.days === 1; y: 1; text: page.mirror.write(top.iso, "weekdayLong"); color: top.now ? Theme.accent : Theme.dim; font.pixelSize: 13 }
-            Text { visible: top.holiday !== ""; y: page.head - 2; x: page.days === 1 ? 0 : 3; width: parent.width - 6; horizontalAlignment: page.days === 1 ? Text.AlignLeft : Text.AlignHCenter; elide: Text.ElideRight; text: top.holiday; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 10 }
+            Text { visible: page.days > 1; width: parent.width; y: 1; horizontalAlignment: Text.AlignHCenter; text: page.mirror.write(top.iso, "weekday"); color: top.now ? Theme.accent : Theme.dim; font.pixelSize: Theme.px(11) }
+            Rectangle { visible: page.days > 1; anchors.horizontalCenter: parent.horizontalCenter; y: Theme.px(17); width: Theme.px(28); height: width; radius: width / 2; antialiasing: true; color: top.now ? Theme.accent : press.containsMouse ? Theme.hover : top.iso === page.app.day ? Qt.alpha(Theme.accent, 0.18) : "transparent" }
+            Text { visible: page.days > 1; anchors.horizontalCenter: parent.horizontalCenter; y: Theme.px(17); height: Theme.px(28); verticalAlignment: Text.AlignVCenter; text: page.mirror.number(top.iso); color: top.now ? Theme.accentText : top.holiday ? Theme.danger : Theme.text; font.pixelSize: Theme.px(15); font.weight: Font.DemiBold }
+            Text { visible: page.days === 1; y: 1; text: page.mirror.write(top.iso, "weekdayLong"); color: top.now ? Theme.accent : Theme.dim; font.pixelSize: Theme.px(13) }
+            Text { visible: top.holiday !== ""; y: page.head - 2; x: page.days === 1 ? 0 : 3; width: parent.width - 6; horizontalAlignment: page.days === 1 ? Text.AlignLeft : Text.AlignHCenter; elide: Text.ElideRight; text: top.holiday; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(10) }
             MouseArea { id: press; anchors.fill: parent; enabled: page.days > 1; hoverEnabled: true; onClicked: page.app.open("day", top.iso) }
         }
     }
@@ -53,7 +54,7 @@ Item {
         id: strip
         y: page.head + page.holidays
         width: parent.width
-        height: Math.min(page.shown * 23 + (page.lanes > 0 ? 6 : 0) + (page.lanes > 3 ? 18 : 0), page.height * 0.45)
+        height: Math.min(page.shown * page.row + (page.lanes > 0 ? 6 : 0) + (page.lanes > 3 ? 4 + Theme.px(14) : 0), page.height * 0.45)
         clip: true
         Repeater {
             model: page.bars.filter(bar => bar.lane < page.shown)
@@ -62,9 +63,9 @@ Item {
                 app: page.app
                 bar: modelData
                 x: page.gap + bar.day * page.cell + (bar.begins ? 2 : 0)
-                y: 2 + bar.lane * 23
+                y: 2 + bar.lane * page.row
                 width: bar.days * page.cell - (bar.begins ? 2 : 0) - (bar.ends ? 2 : 0)
-                height: 21
+                height: Theme.px(21)
                 property int to: 0
                 onDragged: at => { const p = mapToItem(page, at.x, at.y); if (task) page.app.spot = page.spot(p.x, p.y); to = Math.floor((mapToItem(page, at.x, 0).x - page.gap) / page.cell); }
                 onDropped: at => {
@@ -82,7 +83,7 @@ Item {
             anchors { left: parent.left; leftMargin: page.gap + 6; bottom: parent.bottom; bottomMargin: 2 }
             text: page.tall ? qsTr("Show less") : qsTr("%n more", "", page.bars.filter(bar => bar.lane >= page.shown).length)
             color: Theme.dim
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
             Accessible.role: Accessible.Button
             Accessible.name: text
             MouseArea { anchors { fill: parent; margins: -3 } onClicked: page.tall = !page.tall }
@@ -102,7 +103,7 @@ Item {
                 required property int index
                 y: (index + 1) * page.hour
                 width: list.width
-                Text { width: page.gap - 8; y: -7; horizontalAlignment: Text.AlignRight; text: page.mirror.clock((parent.index + 1) * 60, true); color: Theme.faint; font.pixelSize: 10; font.features: ({ "tnum": 1 }) }
+                Text { width: page.gap - 8; y: -Theme.px(7); horizontalAlignment: Text.AlignRight; text: page.mirror.clock((parent.index + 1) * 60, true); color: Theme.faint; font.pixelSize: Theme.px(10); font.features: ({ "tnum": 1 }) }
                 Rectangle { x: page.gap; width: list.width - page.gap; height: 1; color: Theme.edge }
             }
         }
@@ -139,7 +140,7 @@ Item {
                     onCanceled: b = -1
                     onDoubleClicked: page.app.create(column.iso, a, a + 60)
                     Rectangle { visible: draw.b >= 0; x: 2; width: parent.width - 6; y: Math.min(draw.a, draw.b) / 60 * page.hour; height: Math.abs(draw.b - draw.a) / 60 * page.hour; radius: 8; color: Qt.alpha(Theme.accent, 0.25); border.color: Theme.accent
-                        Text { x: 7; y: 4; text: page.mirror.clock(Math.min(draw.a, draw.b)) + " – " + page.mirror.clock(Math.max(draw.a, draw.b)); color: Theme.text; font.pixelSize: 11 }
+                        Text { x: 7; y: 4; text: page.mirror.clock(Math.min(draw.a, draw.b)) + " – " + page.mirror.clock(Math.max(draw.a, draw.b)); color: Theme.text; font.pixelSize: Theme.px(11) }
                     }
                 }
                 Repeater {
@@ -161,7 +162,7 @@ Item {
                         y: (modelData.from + minutes) / 60 * page.hour + 1
                         z: moving ? 5 : activeFocus ? 2 : 1
                         width: share * modelData.span - 2
-                        height: Math.max(18, (modelData.to - modelData.from + stretch) / 60 * page.hour - 2)
+                        height: Math.max(Theme.px(18), (modelData.to - modelData.from + stretch) / 60 * page.hour - 2)
                         radius: Math.min(8, height / 2)
                         clip: true
                         color: task ? Theme.dark ? Qt.lighter(Theme.palette.window, over.containsMouse || moving ? 1.5 : 1.25) : over.containsMouse || moving ? "#f4f4f6" : "#ffffff" : Theme.dark ? Qt.tint(Theme.palette.window, Qt.alpha(tint, over.containsMouse || moving ? 0.5 : 0.36)) : Qt.tint("#ffffff", Qt.alpha(tint, over.containsMouse || moving ? 0.4 : 0.26))
@@ -178,12 +179,12 @@ Item {
                         onActiveFocusChanged: if (activeFocus && !over.pressed) list.contentY = Math.max(0, Math.min(list.contentHeight - list.height, Math.max(y + height + 10 - list.height, Math.min(list.contentY, y - 10))))
                         Rectangle { visible: !box.task; x: 3; y: 3; width: 3; height: parent.height - 6; radius: 1.5; color: box.tint }
                         Column {
-                            x: box.task ? 21 : 10
-                            y: box.height < 34 ? (box.height - height) / 2 : 5
+                            x: box.task ? 9 + Theme.px(12) : 10
+                            y: box.height < Theme.px(34) ? (box.height - height) / 2 : 5
                             width: parent.width - x - 3
-                            Text { width: parent.width; elide: Text.ElideRight; wrapMode: box.height > 62 && box.width > 80 ? Text.Wrap : Text.NoWrap; maximumLineCount: 2; text: Say.title(box.event) + (box.height < 34 && box.width > 120 ? ", " + page.mirror.time(box.event.start) : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: box.height < 22 ? 10 : 11; font.weight: Font.DemiBold; font.strikeout: box.event.cancelled === true || box.event.done === true }
-                            Text { visible: box.height >= 34; width: parent.width; elide: Text.ElideRight; text: box.moving ? page.mirror.clock(box.modelData.from + box.minutes) + " – " + page.mirror.clock(box.modelData.to + box.minutes + box.stretch) : Say.hours(box.event); color: Theme.dim; font.pixelSize: 10; font.features: ({ "tnum": 1 }) }
-                            Text { visible: box.height >= 62 && !!box.event.place; width: parent.width; elide: Text.ElideRight; text: box.event.place ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 10 }
+                            Text { width: parent.width; elide: Text.ElideRight; wrapMode: box.height > Theme.px(62) && box.width > Theme.px(80) ? Text.Wrap : Text.NoWrap; maximumLineCount: 2; text: Say.title(box.event) + (box.height < Theme.px(34) && box.width > Theme.px(120) ? ", " + page.mirror.time(box.event.start) : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(box.height < 22 ? 10 : 11); font.weight: Font.DemiBold; font.strikeout: box.event.cancelled === true || box.event.done === true }
+                            Text { visible: box.height >= Theme.px(34); width: parent.width; elide: Text.ElideRight; text: box.moving ? page.mirror.clock(box.modelData.from + box.minutes) + " – " + page.mirror.clock(box.modelData.to + box.minutes + box.stretch) : Say.hours(box.event); color: Theme.dim; font.pixelSize: Theme.px(10); font.features: ({ "tnum": 1 }) }
+                            Text { visible: box.height >= Theme.px(62) && !!box.event.place; width: parent.width; elide: Text.ElideRight; text: box.event.place ?? ""; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(10) }
                         }
                         MouseArea {
                             id: over
@@ -217,7 +218,7 @@ Item {
                             onCanceled: box.days = box.minutes = box.stretch = 0
                             onClicked: mouse => { if (moved) return; mouse.button === Qt.RightButton ? page.app.eventMenu(box.event, mapToItem(null, mouse.x, mouse.y)) : page.app.look(box.event); }
                         }
-                        Check { visible: box.task; x: 5; y: box.height < 34 ? (box.height - height) / 2 : 5; width: 12; height: 12; tint: box.tint; done: box.event.done === true; label: qsTr("Done: %1").arg(Say.title(box.event)); onToggled: page.app.done(box.event) }
+                        Check { visible: box.task; x: 5; y: box.height < Theme.px(34) ? (box.height - height) / 2 : 5; width: Theme.px(12); height: width; tint: box.tint; done: box.event.done === true; label: qsTr("Done: %1").arg(Say.title(box.event)); onToggled: page.app.done(box.event) }
                         Timer { id: back; interval: 400; onTriggered: box.days = box.minutes = box.stretch = 0 } // the answer brings it to its new place before this
                     }
                 }

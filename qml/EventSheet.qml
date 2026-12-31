@@ -22,7 +22,7 @@ Sheet {
     readonly property string end: allDay ? to : to + "T" + (mirror.readTime(toTime.text) || "00:00")
     readonly property var calendars: (app.state.calendars ?? []).filter(c => (!c.readOnly && !c.gone) || c.id === event.calendar)
     readonly property var folder: (app.state.calendars ?? []).find(c => c.id === calendar) ?? ({})
-    cardWidth: 520
+    cardWidth: 40 + Theme.px(480)
     dismissable: !popup.open && !choice.open
     title: fresh ? qsTr("New event") : fixed ? Say.title(event) : qsTr("Event")
     subtitle: fixed ? Say.when(event) : ""
@@ -135,7 +135,7 @@ Sheet {
         const all = (allDay ? [-540, 900, 360, 2340, 9540] : [0, 5, 10, 15, 30, 60, 120, 1440, 2880, 10080]).filter(m => !reminders.includes(m));
         choice.show(all.map(m => ({ name: Say.reminder(m, allDay) })), -1, i => { reminders = [...reminders, all[i]].sort((a, b) => a - b); }, at);
     }
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
     component Line: Row { // something to read, with its sign
         id: line
         property string glyph
@@ -143,8 +143,8 @@ Sheet {
         visible: text !== ""
         width: parent.width
         spacing: 10
-        Glyph { y: 1; size: 16; name: line.glyph; color: Theme.dim }
-        TextEdit { width: line.width - 26; wrapMode: TextEdit.Wrap; readOnly: true; selectByMouse: true; text: line.text; textFormat: TextEdit.PlainText; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font.pixelSize: 13; Accessible.name: line.text }
+        Glyph { y: 1; size: Theme.px(16); name: line.glyph; color: Theme.dim }
+        TextEdit { width: line.width - 10 - Theme.px(16); wrapMode: TextEdit.Wrap; readOnly: true; selectByMouse: true; text: line.text; textFormat: TextEdit.PlainText; color: Theme.text; selectionColor: Qt.alpha(Theme.accent, 0.5); font.pixelSize: Theme.px(13); Accessible.name: line.text }
     }
     component Day: DayBox { mirror: sheet.mirror; popup: popup; place: sheet }
 
@@ -176,25 +176,25 @@ Sheet {
 
     // ---- to write
     Kind { visible: sheet.fresh && sheet.mirror.tasks.fine; onOther: { sheet.open = false; sheet.app.createTask(sheet.from, sheet.allDay ? "" : sheet.mirror.readTime(fromTime.text), title_.text); } }
-    TextBox { id: title_; visible: !sheet.fixed; width: parent.width; hint: qsTr("Title"); input.font.pixelSize: 15 }
+    TextBox { id: title_; visible: !sheet.fixed; width: parent.width; hint: qsTr("Title"); input.font.pixelSize: Theme.px(15) }
     Flow {
         id: times
         visible: !sheet.fixed
         width: parent.width
         spacing: 8
-        readonly property bool wide: width > 471
+        readonly property bool wide: width > 39 + 2 * Theme.px(128) + 2 * Theme.px(88)
         readonly property real day: wide ? (width - 16) * 0.38 : width * 0.62 - 8
         Row {
             spacing: 8
-            Day { width: times.wide ? (sheet.allDay ? 150 : 128) : sheet.allDay ? times.width / 2 - 4 : times.width - 96; day: sheet.from; hint: qsTr("Start"); onChosen: day => sheet.setFrom(day) }
-            TextBox { id: fromTime; visible: !sheet.allDay; width: 88; hint: qsTr("Start"); input.onActiveFocusChanged: if (input.activeFocus) sheet.lastTime = text; else { sheet.movedTime(); const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } }
+            Day { width: times.wide ? Theme.px(sheet.allDay ? 150 : 128) : sheet.allDay ? times.width / 2 - 4 : times.width - 8 - Theme.px(88); day: sheet.from; hint: qsTr("Start"); onChosen: day => sheet.setFrom(day) }
+            TextBox { id: fromTime; visible: !sheet.allDay; width: Theme.px(88); hint: qsTr("Start"); input.onActiveFocusChanged: if (input.activeFocus) sheet.lastTime = text; else { sheet.movedTime(); const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } }
         }
-        Text { visible: times.wide; height: 40; verticalAlignment: Text.AlignVCenter; text: "–"; color: Theme.dim }
+        Text { visible: times.wide; height: Theme.px(40); verticalAlignment: Text.AlignVCenter; text: "–"; color: Theme.dim }
         Row {
             spacing: 8
-            TextBox { id: toTime; visible: !sheet.allDay && times.wide; width: 88; hint: qsTr("End"); input.onActiveFocusChanged: if (!input.activeFocus) { const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } onAccepted: sheet.save() }
-            Day { width: times.wide ? (sheet.allDay ? 150 : 128) : sheet.allDay ? times.width / 2 - 4 : times.width - 96; day: sheet.to; hint: qsTr("End"); onChosen: day => sheet.to = day }
-            TextBox { visible: !sheet.allDay && !times.wide; width: 88; hint: qsTr("End"); text: toTime.text; onEdited: toTime.text = text }
+            TextBox { id: toTime; visible: !sheet.allDay && times.wide; width: Theme.px(88); hint: qsTr("End"); input.onActiveFocusChanged: if (!input.activeFocus) { const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } onAccepted: sheet.save() }
+            Day { width: times.wide ? Theme.px(sheet.allDay ? 150 : 128) : sheet.allDay ? times.width / 2 - 4 : times.width - 8 - Theme.px(88); day: sheet.to; hint: qsTr("End"); onChosen: day => sheet.to = day }
+            TextBox { visible: !sheet.allDay && !times.wide; width: Theme.px(88); hint: qsTr("End"); text: toTime.text; onEdited: toTime.text = text }
         }
     }
     Flow {
@@ -214,8 +214,8 @@ Sheet {
                 choice.show(all, all.findIndex(z => z.zone === sheet.zone), i => sheet.zone = all[i].zone);
             }
         }
-        Chip { enter: false; visible: !sheet.event.exception; glyph: "repeat"; text: Say.repeat(sheet.repeat, sheet.from); set: Object.keys(sheet.repeat).length > 0; tint: Theme.accent; onClicked: sheet.chooseRepeat(mapToItem(sheet, 0, 30)) }
-        Chip { enter: false; glyph: "calendar-month"; text: sheet.folder.name ?? ""; set: true; tint: sheet.folder.color ?? Theme.accent; onClicked: choice.show(sheet.calendars.map(c => ({ name: c.name, color: c.color, symbol: (sheet.app.state.accounts ?? []).find(a => a.id === c.account)?.name ?? "" })), sheet.calendars.findIndex(c => c.id === sheet.calendar), i => sheet.calendar = sheet.calendars[i].id, mapToItem(sheet, 0, 30)) }
+        Chip { enter: false; visible: !sheet.event.exception; glyph: "repeat"; text: Say.repeat(sheet.repeat, sheet.from); set: Object.keys(sheet.repeat).length > 0; tint: Theme.accent; onClicked: sheet.chooseRepeat(mapToItem(sheet, 0, Theme.px(30))) }
+        Chip { enter: false; glyph: "calendar-month"; text: sheet.folder.name ?? ""; set: true; tint: sheet.folder.color ?? Theme.accent; onClicked: choice.show(sheet.calendars.map(c => ({ name: c.name, color: c.color, symbol: (sheet.app.state.accounts ?? []).find(a => a.id === c.account)?.name ?? "" })), sheet.calendars.findIndex(c => c.id === sheet.calendar), i => sheet.calendar = sheet.calendars[i].id, mapToItem(sheet, 0, Theme.px(30))) }
     }
     Words { visible: text !== ""; text: !sheet.fixed && sheet.zone && !sheet.allDay && !sheet.wrong ? qsTr("Here: %1").arg(sheet.mirror.elsewhere(sheet.start, sheet.zone)) : "" }
     Rectangle { // a repetition in detail
@@ -234,10 +234,10 @@ Sheet {
             Flow {
                 width: parent.width
                 spacing: 6
-                TextBox { id: every; width: 92; height: 32; numeric: true; label: qsTr("Every"); text: sheet.repeat.interval ?? 1; onEdited: if (+text > 0) sheet.setRule({ interval: Math.min(999, +text) }) }
+                TextBox { id: every; width: Theme.px(92); height: Theme.px(32); numeric: true; label: qsTr("Every"); text: sheet.repeat.interval ?? 1; onEdited: if (+text > 0) sheet.setRule({ interval: Math.min(999, +text) }) }
                 Repeater {
                     model: [{ freq: "daily", name: qsTr("days") }, { freq: "weekly", name: qsTr("weeks") }, { freq: "monthly", name: qsTr("months") }, { freq: "yearly", name: qsTr("years") }]
-                    Chip { required property var modelData; enter: false; height: 32; radius: 16; text: modelData.name; set: sheet.repeat.freq === modelData.freq; tint: Theme.accent; onClicked: sheet.repeat = Object.assign({ freq: modelData.freq, interval: sheet.repeat.interval ?? 1 }, sheet.repeat.until ? { until: sheet.repeat.until } : {}, sheet.repeat.count ? { count: sheet.repeat.count } : {}, modelData.freq === "weekly" ? { days: [sheet.mirror.weekday(sheet.from) - 1] } : {}, modelData.freq === "monthly" ? { by: "day" } : {}) }
+                    Chip { required property var modelData; enter: false; height: Theme.px(32); text: modelData.name; set: sheet.repeat.freq === modelData.freq; tint: Theme.accent; onClicked: sheet.repeat = Object.assign({ freq: modelData.freq, interval: sheet.repeat.interval ?? 1 }, sheet.repeat.until ? { until: sheet.repeat.until } : {}, sheet.repeat.count ? { count: sheet.repeat.count } : {}, modelData.freq === "weekly" ? { days: [sheet.mirror.weekday(sheet.from) - 1] } : {}, modelData.freq === "monthly" ? { by: "day" } : {}) }
                 }
             }
             Flow {
@@ -269,9 +269,9 @@ Sheet {
             Flow {
                 width: parent.width
                 spacing: 6
-                Chip { enter: false; height: 32; radius: 16; text: qsTr("For ever"); set: !sheet.repeat.until && !sheet.repeat.count; tint: Theme.accent; onClicked: { const rule = Object.assign({}, sheet.repeat); delete rule.until; delete rule.count; sheet.repeat = rule; } }
-                Chip { enter: false; height: 32; radius: 16; text: sheet.repeat.until ? qsTr("Until %1").arg(sheet.mirror.write(sheet.repeat.until, "short")) : qsTr("Until a day"); set: !!sheet.repeat.until; tint: Theme.accent; onClicked: popup.show(sheet.repeat.until ?? sheet.mirror.shift(sheet.from, 0, 3), mapToItem(sheet, 0, 34), day => sheet.setRule({ until: day, count: 0 })) }
-                TextBox { width: 118; height: 32; numeric: true; unit: qsTr("times"); text: sheet.repeat.count || ""; hint: "10"; onEdited: if (+text > 0) { const rule = Object.assign({}, sheet.repeat, { count: Math.min(+text, 99999) }); delete rule.until; sheet.repeat = rule; } }
+                Chip { enter: false; height: Theme.px(32); text: qsTr("For ever"); set: !sheet.repeat.until && !sheet.repeat.count; tint: Theme.accent; onClicked: { const rule = Object.assign({}, sheet.repeat); delete rule.until; delete rule.count; sheet.repeat = rule; } }
+                Chip { enter: false; height: Theme.px(32); text: sheet.repeat.until ? qsTr("Until %1").arg(sheet.mirror.write(sheet.repeat.until, "short")) : qsTr("Until a day"); set: !!sheet.repeat.until; tint: Theme.accent; onClicked: popup.show(sheet.repeat.until ?? sheet.mirror.shift(sheet.from, 0, 3), mapToItem(sheet, 0, 34), day => sheet.setRule({ until: day, count: 0 })) }
+                TextBox { width: Theme.px(118); height: Theme.px(32); numeric: true; unit: qsTr("times"); text: sheet.repeat.count || ""; hint: "10"; onEdited: if (+text > 0) { const rule = Object.assign({}, sheet.repeat, { count: Math.min(+text, 99999) }); delete rule.until; sheet.repeat = rule; } }
             }
         }
     }
@@ -283,8 +283,8 @@ Sheet {
             model: sheet.reminders
             Chip { required property int modelData; enter: false; glyph: "notifications"; text: Say.reminder(modelData, sheet.allDay) + "  ✕"; Accessible.name: qsTr("Take away: %1").arg(Say.reminder(modelData, sheet.allDay)); set: true; tint: Theme.accent; onClicked: sheet.reminders = sheet.reminders.filter(m => m !== modelData) }
         }
-        Chip { enter: false; visible: sheet.reminders.length < 5; glyph: "notifications"; text: qsTr("Remind me"); onClicked: sheet.addReminder(mapToItem(sheet, 0, 30)) }
-        Text { visible: (sheet.event.otherReminders ?? 0) > 0; height: 28; verticalAlignment: Text.AlignVCenter; text: qsTr("and %n of another program", "", sheet.event.otherReminders ?? 0); color: Theme.dim; font.pixelSize: 11 }
+        Chip { enter: false; visible: sheet.reminders.length < 5; glyph: "notifications"; text: qsTr("Remind me"); onClicked: sheet.addReminder(mapToItem(sheet, 0, Theme.px(30))) }
+        Text { visible: (sheet.event.otherReminders ?? 0) > 0; height: Theme.px(28); verticalAlignment: Text.AlignVCenter; text: qsTr("and %n of another program", "", sheet.event.otherReminders ?? 0); color: Theme.dim; font.pixelSize: Theme.px(11) }
     }
     TextBox { id: place; visible: !sheet.fixed; width: parent.width; hint: qsTr("Place") }
     TextArea { id: notes; visible: !sheet.fixed; width: parent.width; hint: qsTr("Notes"); enterSends: false; radius: 12; most: 160; least: 64 }
@@ -299,10 +299,10 @@ Sheet {
                 id: who
                 required property var modelData
                 width: parent.width
-                height: 22
-                Glyph { anchors.verticalCenter: parent.verticalCenter; size: 14; name: who.modelData.answer === "accepted" ? "check-circle" : who.modelData.answer === "declined" ? "close" : "person"; color: who.modelData.answer === "accepted" ? Theme.good : Theme.dim }
-                Text { x: 22; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 110; elide: Text.ElideRight; text: who.modelData.name || who.modelData.mail; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
-                Text { anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: Say.answer(who.modelData.answer); color: Theme.dim; font.pixelSize: 11 }
+                height: Theme.px(22)
+                Glyph { anchors.verticalCenter: parent.verticalCenter; size: Theme.px(14); name: who.modelData.answer === "accepted" ? "check-circle" : who.modelData.answer === "declined" ? "close" : "person"; color: who.modelData.answer === "accepted" ? Theme.good : Theme.dim }
+                Text { x: 8 + Theme.px(14); anchors.verticalCenter: parent.verticalCenter; width: parent.width - Theme.px(110); elide: Text.ElideRight; text: who.modelData.name || who.modelData.mail; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
+                Text { anchors { right: parent.right; verticalCenter: parent.verticalCenter } text: Say.answer(who.modelData.answer); color: Theme.dim; font.pixelSize: Theme.px(11) }
             }
         }
     }

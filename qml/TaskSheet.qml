@@ -14,7 +14,7 @@ Sheet {
     property string problem
     readonly property var its: tasks.lists.find(l => l.id === list) ?? tasks.lists[0] ?? ({})
     property var was: ({})
-    cardWidth: 460
+    cardWidth: Theme.px(460)
     dismissable: !popup.open && !choice.open
     title: fresh ? qsTr("New task") : qsTr("Task")
     first: title_.input
@@ -58,23 +58,23 @@ Sheet {
         height: words.height + 18
         radius: 12
         color: Qt.alpha(Theme.warning, 0.14)
-        Text { id: words; x: 12; y: 9; width: parent.width - 24; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: sheet.problem; color: Theme.text; font.pixelSize: 12 }
+        Text { id: words; x: 12; y: 9; width: parent.width - 24; wrapMode: Text.Wrap; textFormat: Text.PlainText; text: sheet.problem; color: Theme.text; font.pixelSize: Theme.px(12) }
     }
     Kind { visible: sheet.fresh; task: true; onOther: { sheet.open = false; sheet.app.create(sheet.day || sheet.mirror.today, undefined, undefined, title_.text); } }
-    TextBox { id: title_; width: parent.width; hint: qsTr("What has to be done?"); input.font.pixelSize: 15 }
+    TextBox { id: title_; width: parent.width; hint: qsTr("What has to be done?"); input.font.pixelSize: Theme.px(15) }
     Row {
         width: parent.width
         spacing: 8
-        DayBox { width: 150; mirror: sheet.mirror; popup: popup; place: sheet; day: sheet.day; hint: qsTr("Some day"); onChosen: day => sheet.day = day }
-        TextBox { id: time; visible: sheet.day !== ""; width: 96; hint: qsTr("Time"); input.onActiveFocusChanged: if (!input.activeFocus) { const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } }
+        DayBox { width: Theme.px(150); mirror: sheet.mirror; popup: popup; place: sheet; day: sheet.day; hint: qsTr("Some day"); onChosen: day => sheet.day = day }
+        TextBox { id: time; visible: sheet.day !== ""; width: Theme.px(96); hint: qsTr("Time"); input.onActiveFocusChanged: if (!input.activeFocus) { const t = sheet.mirror.readTime(text); if (t) text = sheet.mirror.time("2000-01-01T" + t); } }
         GlyphButton { visible: sheet.day !== ""; anchors.verticalCenter: parent.verticalCenter; glyph: "close"; label: qsTr("Without a day"); onClicked: { sheet.day = ""; time.text = ""; } }
     }
     Flow {
         width: parent.width
         spacing: 6
-        Chip { enter: false; glyph: "checklist"; text: sheet.its.name ?? ""; set: true; tint: sheet.its.color ?? Theme.accent; onClicked: choice.show(sheet.tasks.lists, sheet.tasks.lists.findIndex(l => l.id === sheet.list), i => sheet.list = sheet.tasks.lists[i].id, mapToItem(sheet, 0, 30)) }
+        Chip { enter: false; glyph: "checklist"; text: sheet.its.name ?? ""; set: true; tint: sheet.its.color ?? Theme.accent; onClicked: choice.show(sheet.tasks.lists, sheet.tasks.lists.findIndex(l => l.id === sheet.list), i => sheet.list = sheet.tasks.lists[i].id, mapToItem(sheet, 0, Theme.px(30))) }
     }
-    Text { visible: sheet.task.repeats === true; width: parent.width; wrapMode: Text.Wrap; text: qsTr("It repeats: %1. Its next day comes when this one is done.").arg(sheet.task.repeat ?? ""); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 12 }
+    Text { visible: sheet.task.repeats === true; width: parent.width; wrapMode: Text.Wrap; text: qsTr("It repeats: %1. Its next day comes when this one is done.").arg(sheet.task.repeat ?? ""); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(12) }
     buttons: [
         PillButton { primary: true; text: sheet.fresh ? qsTr("Create") : qsTr("Save"); onClicked: sheet.save() },
         PillButton { visible: sheet.fresh; text: qsTr("Cancel"); onClicked: sheet.dismiss() },

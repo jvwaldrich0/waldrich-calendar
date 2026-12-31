@@ -9,7 +9,7 @@ Sheet {
     light: true
     title: qsTr("Search")
     first: words.input
-    cardWidth: 520
+    cardWidth: Theme.px(520)
     onDismissed: app.rest()
     onAccepted: if (found.length) choose(found[list.currentIndex] ?? found[0])
     onOpenChanged: if (open) { words.text = ""; found = []; }
@@ -26,7 +26,7 @@ Sheet {
     }
     Item {
         width: parent.width
-        height: Math.min(360, Math.max(60, sheet.found.length * 48))
+        height: Math.min(Theme.px(360), Math.max(Theme.px(60), sheet.found.length * Theme.px(48)))
         ListView {
             id: list
             anchors.fill: parent
@@ -39,19 +39,19 @@ Sheet {
                 id: row
                 required property var modelData
                 width: list.width - 8
-                height: 46
+                height: Theme.px(46)
                 radius: 11
                 color: ListView.isCurrentItem || area.containsMouse ? Theme.hover : "transparent"
                 Accessible.role: Accessible.ListItem
                 Accessible.name: Say.title(modelData) + ", " + Say.when(modelData)
                 Accessible.onPressAction: sheet.choose(modelData)
-                Rectangle { x: 8; y: 9; width: 4; height: 28; radius: 2; color: sheet.app.color(row.modelData) }
-                Text { x: 22; y: 6; width: parent.width - 30; elide: Text.ElideRight; text: Say.title(row.modelData); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
-                Text { x: 22; y: 25; width: parent.width - 30; elide: Text.ElideRight; text: (row.modelData.task ? Say.task(row.modelData) + "  ·  " : "") + Say.when(row.modelData) + (row.modelData.place ? "  ·  " + row.modelData.place : ""); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
+                Rectangle { x: 8; y: Theme.px(9); width: 4; height: Theme.px(28); radius: 2; color: sheet.app.color(row.modelData) }
+                Text { x: 22; y: Theme.px(6); width: parent.width - 30; elide: Text.ElideRight; text: Say.title(row.modelData); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
+                Text { x: 22; y: Theme.px(25); width: parent.width - 30; elide: Text.ElideRight; text: (row.modelData.task ? Say.task(row.modelData) + "  ·  " : "") + Say.when(row.modelData) + (row.modelData.place ? "  ·  " + row.modelData.place : ""); textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: Theme.px(11) }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: sheet.choose(row.modelData) }
             }
         }
         Thumb { list: list }
-        Text { visible: !sheet.found.length && words.text.trim().length > 1 && !wait.running; anchors.centerIn: parent; text: qsTr("Nothing found"); color: Theme.dim; font.pixelSize: 13 }
+        Text { visible: !sheet.found.length && words.text.trim().length > 1 && !wait.running; anchors.centerIn: parent; text: qsTr("Nothing found"); color: Theme.dim; font.pixelSize: Theme.px(13) }
     }
 }

@@ -8,7 +8,7 @@ Sheet {
     property var conflict: ({ mine: {}, theirs: {} })
     glyph: "merge"
     light: true
-    cardWidth: 560
+    cardWidth: Theme.px(560)
     title: qsTr("Changed here and on the server")
     onDismissed: app.rest()
     function show(conflict) { sheet.conflict = conflict; open = true; }
@@ -31,8 +31,8 @@ Sheet {
             y: 12
             width: parent.width - 28
             spacing: 5
-            Text { text: version.name; color: Theme.dim; font.pixelSize: 11; font.weight: Font.DemiBold }
-            Text { visible: version.gone; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Deleted"); color: Theme.danger; font.pixelSize: 13 }
+            Text { text: version.name; color: Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.DemiBold }
+            Text { visible: version.gone; width: parent.width; wrapMode: Text.Wrap; text: qsTr("Deleted"); color: Theme.danger; font.pixelSize: Theme.px(13) }
             Repeater {
                 model: version.gone ? [] : ["title", "when", "place", "repeat", "notes"]
                 Text { // what differs stands out
@@ -47,7 +47,7 @@ Sheet {
                     text: modelData === "title" ? Say.title(version.event) : mine
                     textFormat: Text.PlainText
                     color: same ? Theme.dim : Theme.text
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     font.weight: same ? Font.Normal : Font.DemiBold
                 }
             }
@@ -55,7 +55,7 @@ Sheet {
     }
     Grid {
         width: parent.width
-        columns: width < 420 ? 1 : 2
+        columns: width < Theme.px(420) ? 1 : 2
         spacing: 10
         Version { name: qsTr("Here"); event: sheet.conflict.mine ?? {}; other: sheet.conflict.theirs ?? {} }
         Version { name: qsTr("On the server"); event: sheet.conflict.theirs ?? {}; other: sheet.conflict.mine ?? {} }

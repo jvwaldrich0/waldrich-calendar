@@ -36,7 +36,7 @@ Item {
     MiniMonth { id: small; width: parent.width; mirror: side.mirror; day: side.app.day; onPicked: day => side.app.go(day) }
     ListView {
         id: list
-        anchors { fill: parent; topMargin: small.height + 8; bottomMargin: 38 }
+        anchors { fill: parent; topMargin: small.height + 8; bottomMargin: 8 + Theme.px(30) }
         clip: true
         acceptedButtons: Qt.NoButton
         boundsBehavior: Flickable.StopAtBounds
@@ -48,7 +48,7 @@ Item {
             readonly property bool task: !!modelData.task
             readonly property string trouble: head && modelData.account && ["error", "password", "offline"].includes(modelData.account.state) ? modelData.account.state : ""
             width: list.width
-            height: head ? 30 : 28
+            height: Theme.px(head ? 30 : 28)
             activeFocusOnTab: !head
             Accessible.role: head ? Accessible.StaticText : Accessible.CheckBox
             Accessible.name: head ? modelData.head : task ? modelData.title : modelData.name
@@ -72,30 +72,30 @@ Item {
                 text: (row.modelData.head ?? "") + (row.modelData.account?.looks ? " · " + qsTr("only to read") : "")
                 textFormat: Text.PlainText
                 color: Theme.dim
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
                 font.weight: Font.DemiBold
             }
             Rectangle {
                 visible: !row.head && !row.task
                 x: 8
                 anchors.verticalCenter: parent.verticalCenter
-                width: 16
-                height: 16
+                width: Theme.px(16)
+                height: width
                 radius: 5
                 readonly property color its: row.modelData.color ?? "transparent"
                 color: row.modelData.hidden ? "transparent" : its
                 border.width: 1.5
                 border.color: its
-                Glyph { visible: !row.modelData.hidden; anchors.centerIn: parent; size: 13; name: "check"; color: "#ffffff" }
+                Glyph { visible: !row.modelData.hidden; anchors.centerIn: parent; size: Theme.px(13); name: "check"; color: "#ffffff" }
             }
             Text {
                 visible: !row.head
-                anchors { left: parent.left; leftMargin: 32; right: state.left; verticalCenter: parent.verticalCenter }
+                anchors { left: parent.left; leftMargin: 16 + Theme.px(16); right: state.left; verticalCenter: parent.verticalCenter }
                 elide: Text.ElideRight
                 text: (row.task ? row.modelData.title : row.modelData.name) ?? ""
                 textFormat: Text.PlainText
                 color: row.modelData.hidden ? Theme.dim : Theme.text
-                font.pixelSize: 13
+                font.pixelSize: Theme.px(13)
             }
             MouseArea {
                 id: over
@@ -121,20 +121,20 @@ Item {
             Row {
                 id: state
                 anchors { right: parent.right; rightMargin: 2; verticalCenter: parent.verticalCenter; verticalCenterOffset: row.head ? 3 : 0 }
-                Glyph { visible: !row.head && row.modelData.readOnly === true; anchors.verticalCenter: parent.verticalCenter; size: 13; name: row.modelData.gone ? "cloud-off" : row.modelData.kind === "ics" ? "rss-feed" : "lock"; color: Theme.faint }
+                Glyph { visible: !row.head && row.modelData.readOnly === true; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(13); name: row.modelData.gone ? "cloud-off" : row.modelData.kind === "ics" ? "rss-feed" : "lock"; color: Theme.faint }
                 GlyphButton {
                     visible: row.head && !!row.modelData.account
-                    size: 15
+                    size: Theme.px(15)
                     glyph: row.trouble === "offline" ? "cloud-off" : row.trouble ? "sync-problem" : "sync"
                     spinning: row.modelData.account?.state === "syncing"
                     tint: row.trouble && row.trouble !== "offline" ? Theme.warning : Theme.dim
                     label: row.modelData.account?.problem || (row.modelData.account?.last ? qsTr("Synchronized: %1").arg(side.mirror.moment(row.modelData.account.last)) : qsTr("Synchronize"))
                     onClicked: row.trouble === "password" ? side.app.password(row.modelData.account) : side.mirror.act("SyncNow")
                 }
-                GlyphButton { visible: (over.containsMouse || hovered || row.activeFocus) && !row.modelData.extra && (!row.head || !!row.modelData.account); property bool hovered: false; activeFocusOnTab: false; HoverHandler { onHoveredChanged: parent.hovered = hovered } size: 16; glyph: "more-horiz"; label: qsTr("More"); onClicked: row.menu({ x: row.width - 20, y: row.height }) }
+                GlyphButton { visible: (over.containsMouse || hovered || row.activeFocus) && !row.modelData.extra && (!row.head || !!row.modelData.account); property bool hovered: false; activeFocusOnTab: false; HoverHandler { onHoveredChanged: parent.hovered = hovered } size: Theme.px(16); glyph: "more-horiz"; label: qsTr("More"); onClicked: row.menu({ x: row.width - 20, y: row.height }) }
             }
         }
     }
     Thumb { list: list }
-    PillButton { anchors { left: parent.left; bottom: parent.bottom } implicitHeight: 30; glyph: "add"; text: qsTr("Calendar"); onClicked: side.app.addMenu(mapToItem(null, 0, -210)) }
+    PillButton { anchors { left: parent.left; bottom: parent.bottom } implicitHeight: Theme.px(30); glyph: "add"; text: qsTr("Calendar"); onClicked: side.app.addMenu(mapToItem(null, 0, -Theme.px(210))) }
 }
