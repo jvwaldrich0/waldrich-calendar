@@ -96,6 +96,10 @@ claude mcp add --scope user waldrich-calendar -- ~/.local/bin/waldrich-calendard
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
 
+### In the search of the desktop
+
+Plasma's search finds the events by title and place, the next ones first, and opens them here. So does what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md). The service answers, at most 5 at a time, and doesn't write down what was looked for. *System Settings → Search → Plasma Search* turns it off.
+
 ### Waldrich Island
 
 [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) shows these events beside its own, in its calendar and next events, each of them once, and the reminders appear there. A Google account that is signed in here isn't read a second time by the island. This is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/56), not in a release yet.
@@ -164,7 +168,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12.
 - Tested on X11 and on Wayland (KWin), in virtual screens.
 - Not tried: **a real Google account, and the servers of Nextcloud, Fastmail and iCloud**, KWallet with a real login, a real graphics card, a screen reader.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_dates tst_store tst_sync tst_google tst_board tst_birthdays tst_tasks && ctest --test-dir build`. They show nothing and stay on this computer. The one of the tasks needs the service of Waldrich Tasks, in `WALDRICH_TASKSD=/path/to/waldrich-tasksd`, and is skipped without it.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_dates tst_store tst_sync tst_google tst_board tst_birthdays tst_tasks tst_look tst_answers waldrich-calendard && ctest --test-dir build`. They show nothing and stay on this computer. `tst_answers` is there when KRunner is. The one of the tasks needs the service of Waldrich Tasks, in `WALDRICH_TASKSD=/path/to/waldrich-tasksd`, and is skipped without it.
 
 ## License
 

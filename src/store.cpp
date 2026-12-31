@@ -47,16 +47,6 @@ QByteArray sum(const QByteArray &ics, const QByteArray &base, const QByteArray &
     return hash.result().left(8);
 }
 
-QString plain(const QString &text) // for the search: without accents and capitals
-{
-    QString out;
-    const QString split = text.normalized(QString::NormalizationForm_D);
-    for (QChar c : split)
-        if (c.category() != QChar::Mark_NonSpacing)
-            out += c.toLower();
-    return out;
-}
-
 bool synced(const QString &path)
 {
     const int file = ::open(QFile::encodeName(path).constData(), O_RDONLY | O_CLOEXEC);
@@ -65,6 +55,16 @@ bool synced(const QString &path)
         ::close(file);
     return ok;
 }
+}
+
+QString plain(const QString &text)
+{
+    QString out;
+    const QString split = text.normalized(QString::NormalizationForm_D);
+    for (QChar c : split)
+        if (c.category() != QChar::Mark_NonSpacing)
+            out += c.toLower();
+    return out;
 }
 
 QByteArray essence(const QByteArray &ics)
