@@ -145,5 +145,6 @@ private:
     mutable QCache<qint64, std::shared_ptr<const Series>> m_series;
 };
 
+QString plain(const QString &text); // for the search: without accents and capitals
 // The text of it without what changes by itself, to see if two are the same event.
 QByteArray essence(const QByteArray &ics);

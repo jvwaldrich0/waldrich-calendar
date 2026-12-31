@@ -1,0 +1,15 @@
+# The events in the search of the desktop: https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md
+[Desktop Entry]
+Type=Service
+Name=Calendar
+Comment=The events of Calendar, by title or place
+Comment[es]=Los eventos de Calendar, por título o lugar
+Comment[pt]=Os eventos do Calendar, por título ou lugar
+Icon=@APP_ID@
+X-KDE-PluginInfo-Name=@APP_ID@
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=@APP_ID@
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2
