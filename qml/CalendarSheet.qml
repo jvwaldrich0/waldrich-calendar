@@ -13,7 +13,7 @@ Sheet {
     title: calendar.id ? named ? qsTr("Calendar") : calendar.name : qsTr("New calendar")
     glyph: "calendar-month"
     tint: color || Theme.accent
-    cardWidth: 380
+    cardWidth: Theme.px(380)
     first: named ? name.input : null
     onDismissed: app.rest()
     onAccepted: save()
@@ -39,9 +39,9 @@ Sheet {
                 id: dot
                 required property string modelData
                 readonly property bool on: modelData === sheet.color
-                width: 32
-                height: 32
-                radius: 16
+                width: Theme.px(32)
+                height: Theme.px(32)
+                radius: width / 2
                 antialiasing: true
                 color: modelData
                 border.width: activeFocus ? 3 : 0
@@ -52,7 +52,7 @@ Sheet {
                 Accessible.checked: on
                 Accessible.onPressAction: sheet.color = modelData
                 Keys.onSpacePressed: sheet.color = modelData
-                Glyph { visible: dot.on; anchors.centerIn: parent; size: 18; name: "check"; color: "#ffffff" }
+                Glyph { visible: dot.on; anchors.centerIn: parent; size: Theme.px(18); name: "check"; color: "#ffffff" }
                 MouseArea { anchors.fill: parent; onClicked: sheet.color = dot.modelData }
             }
         }

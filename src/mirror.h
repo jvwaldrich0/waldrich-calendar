@@ -28,7 +28,6 @@ class Mirror : public QObject
     Q_PROPERTY(QString today READ today NOTIFY dayChanged)
     Q_PROPERTY(int weekStart READ weekStart CONSTANT) // 1 is Monday
     Q_PROPERTY(bool weekNumbers READ weekNumbers CONSTANT) // as the ISO counts them, where weeks start on Monday
-    Q_PROPERTY(qreal pace READ pace CONSTANT) // of the animations, as set for the desktop: 0 is none
     Q_PROPERTY(bool holidays MEMBER m_holidays WRITE setHolidays NOTIFY extrasChanged)
     Q_PROPERTY(Tasks *tasks READ tasks CONSTANT)
     Q_PROPERTY(Birthdays *birthdays READ birthdays CONSTANT)
@@ -43,7 +42,6 @@ public:
     QString today() const { return m_today; }
     int weekStart() const { return m_locale.firstDayOfWeek(); }
     bool weekNumbers() const { return weekStart() == Qt::Monday; }
-    qreal pace() const;
     QString holidayPlace() const;
     Tasks *tasks() { return &m_tasks; }
     Birthdays *birthdays() { return &m_birthdays; }

@@ -26,24 +26,24 @@ Item {
             required property var modelData
             readonly property var event: { page.mirror.stamp; return modelData.event < 0 ? null : page.mirror.at(modelData.event); }
             readonly property bool now: modelData.day === page.mirror.today
-            readonly property int side: page.days === 1 ? 0 : page.app.compact ? 58 : 130
+            readonly property int side: page.days === 1 ? 0 : Theme.px(page.app.compact ? 58 : 130)
             width: list.width
-            height: 52 + (modelData.first && page.days > 1 ? 10 : 0)
+            height: 6 + Theme.px(46) + (modelData.first && page.days > 1 ? 10 : 0)
             Rectangle { visible: row.modelData.first && page.days > 1; y: 4; width: parent.width - 8; height: 1; color: Theme.edge }
             Column {
                 visible: row.modelData.first && page.days > 1
                 y: 16
                 width: row.side - 8
-                Text { width: parent.width; elide: Text.ElideRight; text: page.app.compact ? page.mirror.write(row.modelData.day, "weekday") + " " + page.mirror.number(row.modelData.day) : page.mirror.write(row.modelData.day, "relative"); color: row.now ? Theme.accent : Theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
-                Text { width: parent.width; elide: Text.ElideRight; text: page.app.compact ? page.mirror.write(row.modelData.day, "monthShort") : page.mirror.write(row.modelData.day, "weekday") + ", " + page.mirror.number(row.modelData.day) + " " + page.mirror.write(row.modelData.day, "monthShort"); color: Theme.dim; font.pixelSize: 11 }
+                Text { width: parent.width; elide: Text.ElideRight; text: page.app.compact ? page.mirror.write(row.modelData.day, "weekday") + " " + page.mirror.number(row.modelData.day) : page.mirror.write(row.modelData.day, "relative"); color: row.now ? Theme.accent : Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold }
+                Text { width: parent.width; elide: Text.ElideRight; text: page.app.compact ? page.mirror.write(row.modelData.day, "monthShort") : page.mirror.write(row.modelData.day, "weekday") + ", " + page.mirror.number(row.modelData.day) + " " + page.mirror.write(row.modelData.day, "monthShort"); color: Theme.dim; font.pixelSize: Theme.px(11) }
             }
-            Text { visible: !row.event; x: row.side + 8; anchors { bottom: parent.bottom; bottomMargin: 17 } width: parent.width - x - 10; elide: Text.ElideRight; text: row.modelData.holiday; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: 13 }
+            Text { visible: !row.event; x: row.side + 8; anchors { bottom: parent.bottom; bottomMargin: Theme.px(17) } width: parent.width - x - 10; elide: Text.ElideRight; text: row.modelData.holiday; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: Theme.px(13) }
             Loader {
                 active: !!row.event
                 x: row.side
-                y: parent.height - 49
+                y: parent.height - height - 3
                 width: parent.width - row.side - 8
-                height: 46
+                height: Theme.px(46)
                 sourceComponent: Rectangle {
                     id: card
                     radius: 12
@@ -62,18 +62,18 @@ Item {
                     Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus()
                     onActiveFocusChanged: if (activeFocus) list.positionViewAtIndex(list.indexAt(10, row.y + 5), ListView.Contain)
                     Rectangle { visible: !row.event.task; x: 8; y: 9; width: 4; height: parent.height - 18; radius: 2; color: page.app.color(row.event) }
-                    Text { id: name; x: row.event.task ? 34 : 22; y: 7; width: parent.width - x - 12 - marks.width; elide: Text.ElideRight; text: Say.title(row.event); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; font.weight: Font.Medium; font.strikeout: row.event.cancelled === true || row.event.done === true }
-                    Text { x: name.x; y: 25; width: name.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: row.event.overdue ? Theme.danger : Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 })
+                    Text { id: name; x: row.event.task ? 18 + Theme.px(16) : 22; y: Theme.px(7); width: parent.width - x - 12 - marks.width; elide: Text.ElideRight; text: Say.title(row.event); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.Medium; font.strikeout: row.event.cancelled === true || row.event.done === true }
+                    Text { x: name.x; y: Theme.px(25); width: name.width; elide: Text.ElideRight; textFormat: Text.PlainText; color: row.event.overdue ? Theme.danger : Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 })
                         text: row.event.task ? Say.task(row.event) : (row.event.start.slice(0, 10) === row.event.end.slice(0, 10) || row.event.allDay ? Say.hours(row.event) : Say.when(row.event)) + (row.event.place ? "  ·  " + row.event.place : "")
                     }
                     Row {
                         id: marks
                         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
                         spacing: 6
-                        Glyph { visible: row.event.repeats === true; size: 14; name: "repeat"; color: Theme.faint }
-                        Glyph { visible: row.event.reminds === true; size: 14; name: "notifications"; color: Theme.faint }
-                        Glyph { visible: row.event.invitation === true; size: 14; name: "group"; color: Theme.faint }
-                        Glyph { visible: !!row.event.link; size: 14; name: "videocam"; color: Theme.faint }
+                        Glyph { visible: row.event.repeats === true; size: Theme.px(14); name: "repeat"; color: Theme.faint }
+                        Glyph { visible: row.event.reminds === true; size: Theme.px(14); name: "notifications"; color: Theme.faint }
+                        Glyph { visible: row.event.invitation === true; size: Theme.px(14); name: "group"; color: Theme.faint }
+                        Glyph { visible: !!row.event.link; size: Theme.px(14); name: "videocam"; color: Theme.faint }
                     }
                     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton; onClicked: mouse => { mouse.button === Qt.RightButton ? page.app.eventMenu(row.event, mapToItem(null, mouse.x, mouse.y)) : page.app.look(row.event); } }
                     Check { visible: !!row.event.task; x: 10; anchors.verticalCenter: parent.verticalCenter; tint: page.app.color(row.event); done: row.event.done === true; label: qsTr("Done: %1").arg(Say.title(row.event)); onToggled: page.app.done(row.event) }
@@ -82,12 +82,12 @@ Item {
         }
         footer: Item {
             width: list.width
-            height: page.days > 1 && page.days < 700 && page.rows.length ? 50 : 0
+            height: page.days > 1 && page.days < 700 && page.rows.length ? Theme.px(50) : 0
             visible: height > 0
             PillButton { anchors.centerIn: parent; text: qsTr("Show more"); onClicked: page.app.agendaDays += 90 }
         }
     }
     Thumb { list: list }
-    Text { visible: page.days === 1 && !page.rows.length; width: parent.width; y: 20; horizontalAlignment: Text.AlignHCenter; text: qsTr("Nothing on this day"); color: Theme.dim; font.pixelSize: 13 }
+    Text { visible: page.days === 1 && !page.rows.length; width: parent.width; y: 20; horizontalAlignment: Text.AlignHCenter; text: qsTr("Nothing on this day"); color: Theme.dim; font.pixelSize: Theme.px(13) }
     Empty { shown: page.days > 1 && !page.rows.length && page.mirror.ready; glyph: "calendar-month"; text: qsTr("Nothing in the next %n day(s).", "", page.days); action: qsTr("New event"); onAct: page.app.create(page.app.day) }
 }

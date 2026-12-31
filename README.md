@@ -121,10 +121,10 @@ Answering invitations, sharing calendars, finding a free hour, attachments, the 
 
 ## Install
 
-You need Qt 6.9 or later with SQLite, KWindowSystem and KHolidays 6, libical, libpsl, libsecret, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later with SQLite, KConfig, KWindowSystem and KHolidays 6, libical, libpsl, libsecret, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem kholidays libical libpsl libsecret
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem kholidays libical libpsl libsecret
 git clone https://github.com/jvwaldrich0/waldrich-calendar
 cd waldrich-calendar
 ./install.sh

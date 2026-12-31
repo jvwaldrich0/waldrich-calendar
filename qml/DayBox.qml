@@ -10,7 +10,7 @@ TextBox {
     property string day // empty: none yet
     signal chosen(string day)
     onDayChanged: text = write()
-    room: 24
+    room: Theme.px(24)
     function write() { return day ? mirror.write(day, "short") : ""; }
     function read() {
         const found = text.trim() ? mirror.readDay(text, day || mirror.today) : "";
@@ -19,5 +19,5 @@ TextBox {
         text = write();
     }
     input.onEditingFinished: read()
-    GlyphButton { anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter } activeFocusOnTab: false; glyph: "calendar-month"; label: qsTr("Choose the day"); onClicked: box.popup.show(box.day || box.mirror.today, mapToItem(box.place, -200, 30), day => box.chosen(day)) }
+    GlyphButton { anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter } activeFocusOnTab: false; glyph: "calendar-month"; label: qsTr("Choose the day"); onClicked: box.popup.show(box.day || box.mirror.today, mapToItem(box.place, -Theme.px(200), Theme.px(30)), day => box.chosen(day)) }
 }

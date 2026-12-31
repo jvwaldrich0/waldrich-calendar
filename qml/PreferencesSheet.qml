@@ -11,7 +11,7 @@ Sheet {
     subtitle: "Calendar " + Qt.application.version
     onAccepted: open = false
     onDismissed: app.rest()
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: Theme.px(12) }
     component Group: Rectangle {
         default property alias content: inside.data
         width: parent.width
@@ -22,7 +22,7 @@ Sheet {
         Column { id: inside; x: 14; y: 12; width: parent.width - 28; spacing: 8 }
     }
     Group {
-        Text { text: qsTr("Remind me of new events"); color: Theme.text; font.pixelSize: 13 }
+        Text { text: qsTr("Remind me of new events"); color: Theme.text; font.pixelSize: Theme.px(13) }
         Flow {
             width: parent.width
             spacing: 6
@@ -33,7 +33,7 @@ Sheet {
         }
     }
     Group {
-        Text { text: qsTr("New events go to"); color: Theme.text; font.pixelSize: 13 }
+        Text { text: qsTr("New events go to"); color: Theme.text; font.pixelSize: Theme.px(13) }
         Flow {
             width: parent.width
             spacing: 6

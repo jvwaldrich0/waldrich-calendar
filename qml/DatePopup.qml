@@ -28,7 +28,7 @@ Item {
     MouseArea { anchors.fill: parent; hoverEnabled: true; onPressed: popup.close(); onWheel: {} }
     Rectangle {
         id: card
-        width: 252
+        width: Math.min(popup.width - 16, Theme.px(252))
         height: month.height + 20
         radius: 16
         color: Theme.popup

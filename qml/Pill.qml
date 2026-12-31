@@ -31,15 +31,15 @@ Rectangle {
     Rectangle { visible: !pill.small && !pill.bar.wide && !pill.task; x: 5; anchors.verticalCenter: parent.verticalCenter; width: 7; height: 7; radius: 3.5; antialiasing: true; color: pill.tint }
     Text {
         visible: !pill.small
-        anchors { left: parent.left; leftMargin: pill.task ? 20 : pill.bar.wide ? 7 : 16; right: hour.visible ? hour.left : parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+        anchors { left: parent.left; leftMargin: pill.task ? 8 + Theme.px(12) : pill.bar.wide ? 7 : 16; right: hour.visible ? hour.left : parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
         elide: Text.ElideRight
         text: Say.title(pill.event)
         textFormat: Text.PlainText
         color: pill.event.overdue ? Theme.danger : Theme.text
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
         font.strikeout: pill.event.cancelled === true || pill.event.done === true
     }
-    Text { id: hour; visible: !pill.small && (!pill.bar.wide || pill.event.overdue === true) && pill.width > 110; anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } text: !visible ? "" : pill.event.overdue ? pill.app.mirror.write(pill.event.date, "short") : pill.app.mirror.time(pill.event.start); color: Theme.dim; font.pixelSize: 10; font.features: ({ "tnum": 1 }) }
+    Text { id: hour; visible: !pill.small && (!pill.bar.wide || pill.event.overdue === true) && pill.width > Theme.px(110); anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } text: !visible ? "" : pill.event.overdue ? pill.app.mirror.write(pill.event.date, "short") : pill.app.mirror.time(pill.event.start); color: Theme.dim; font.pixelSize: Theme.px(10); font.features: ({ "tnum": 1 }) }
     MouseArea {
         id: area
         property real from
@@ -62,5 +62,5 @@ Rectangle {
         onClicked: mouse => { if (moving) moving = false; else if (mouse.button === Qt.RightButton) pill.app.eventMenu(pill.event, mapToItem(null, mouse.x, mouse.y)); else pill.app.look(pill.event); }
         onContainsMouseChanged: if (!pressed) moving = false
     }
-    Check { visible: pill.task && !pill.small; x: 4; anchors.verticalCenter: parent.verticalCenter; width: 12; height: 12; tint: pill.tint; done: pill.event.done === true; label: qsTr("Done: %1").arg(Say.title(pill.event)); onToggled: pill.app.done(pill.event) }
+    Check { visible: pill.task && !pill.small; x: 4; anchors.verticalCenter: parent.verticalCenter; width: Theme.px(12); height: width; tint: pill.tint; done: pill.event.done === true; label: qsTr("Done: %1").arg(Say.title(pill.event)); onToggled: pill.app.done(pill.event) }
 }

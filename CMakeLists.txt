@@ -11,6 +11,7 @@ endif()
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS DBus Network Sql Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6Holidays REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -36,9 +37,9 @@ set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETO
 if(EXISTS ${CMAKE_SOURCE_DIR}/src/main.cpp)
 qt_add_executable(waldrich-calendar src/main.cpp)
 qt_add_qml_module(waldrich-calendar URI WaldrichCalendar
-    SOURCES src/mirror.h src/mirror.cpp src/tasks.h src/tasks.cpp src/birthdays.h src/birthdays.cpp src/board.h src/board.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES src/mirror.h src/mirror.cpp src/tasks.h src/tasks.cpp src/birthdays.h src/birthdays.cpp src/board.h src/board.cpp src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
-target_link_libraries(waldrich-calendar PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem KF6::Holidays)
+target_link_libraries(waldrich-calendar PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::ConfigCore KF6::WindowSystem KF6::Holidays)
 qt_add_resources(waldrich-calendar "icon" PREFIX "/" BASE data FILES data/icon.svg)
 qt_add_translations(TARGETS waldrich-calendar waldrich-calendard SOURCE_TARGETS waldrich-calendar waldrich-calendard core events PLURALS_TS_FILE i18n/waldrich-calendar_en.ts TS_FILES i18n/waldrich-calendar_pt.ts i18n/waldrich-calendar_es.ts RESOURCE_PREFIX /i18n)
 endif()
@@ -80,6 +81,10 @@ if(TARGET Qt6::Test)
     target_compile_definitions(waldrich-calendard-test PRIVATE FAKE_GOOGLE="http://127.0.0.1:8099")
     list(APPEND OURS waldrich-calendard-test)
     add_test(NAME outside COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/service.py $<TARGET_FILE:waldrich-calendard>)
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    list(APPEND OURS tst_look)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 foreach(target ${OURS})
     target_include_directories(${target} PRIVATE src)

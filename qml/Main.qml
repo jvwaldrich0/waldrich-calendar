@@ -8,8 +8,8 @@ Window {
     required property var mirror // Mirror
     readonly property var state: mirror.state
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 760 // the views are below, and the calendars come from the side
-    readonly property int sideWidth: compact ? 0 : 232
+    readonly property bool compact: width < Theme.px(760) // the views are below, and the calendars come from the side
+    readonly property int sideWidth: compact ? 0 : Theme.px(232)
     readonly property bool seen: visible && visibility !== Window.Minimized
     readonly property bool sheetOpen: [event, task, account, google, calendar, conflict, preferences, files, search, question, picker, drawer].some(s => s.open)
 
@@ -50,8 +50,8 @@ Window {
     title: heading + " — Calendar"
     width: 1120
     height: 740
-    minimumWidth: 340
-    minimumHeight: 560
+    minimumWidth: Math.max(340, Theme.px(340))
+    minimumHeight: Math.max(560, Math.min(Theme.px(560), Screen.desktopAvailableHeight * 0.9))
     visible: true
     Settings {
         property alias view: window.view
@@ -244,7 +244,7 @@ Window {
         ask(qsTr("Take %1 away").arg(Say.name(one.name)), (one.unsent ? qsTr("%n change(s) didn't get to the server yet, and would be lost.", "", one.unsent) + " " : "") + (one.kind === "google" ? qsTr("Its events leave this computer, and the permission is given back to Google. In your account there nothing changes. Another program with the same client ID has to sign in again.") : qsTr("Its events and its password leave this computer. On the server nothing changes.")), [{ name: qsTr("Take it away"), glyph: "delete", danger: true, act: () => mirror.act("RemoveAccount", [one.id]) }], one.unsent ? "warning" : "delete");
     }
 
-    Component.onCompleted: { Theme.pace = mirror.pace; Say.mirror = mirror; mirror.holidays = extras.holidays; mirror.tasks.shown = extras.tasks; mirror.birthdays.shown = extras.birthdays; mirror.tasks.refresh(); need(); tick(); }
+    Component.onCompleted: { Say.mirror = mirror; mirror.holidays = extras.holidays; mirror.tasks.shown = extras.tasks; mirror.birthdays.shown = extras.birthdays; mirror.tasks.refresh(); need(); tick(); }
     Connections { target: window.mirror; function onFailed(text) { window.writing = false; window.toast(text, "error"); } function onDayChanged() { window.tick(); } }
     Frame { id: frame; window: window; radius: 12 }
 
@@ -307,7 +307,7 @@ Window {
     Loader { // beside
         active: !window.compact
         enabled: !window.sheetOpen // or Tab would leave the sheet
-        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 50; bottom: parent.bottom; bottomMargin: 12 }
+        anchors { left: parent.left; leftMargin: 10; top: parent.top; topMargin: 36 + Theme.px(14); bottom: parent.bottom; bottomMargin: 12 }
         width: window.sideWidth - 20
         sourceComponent: Side { app: window }
     }
@@ -315,28 +315,28 @@ Window {
     Item {
         id: main
         enabled: !window.sheetOpen
-        anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 10 : 18); rightMargin: window.compact ? 10 : 16; topMargin: 12; bottomMargin: window.compact ? 64 : 12 }
-        Text { id: head; x: window.compact ? 78 : 2; width: parent.width - x - tools.width - 8; height: 30; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter; text: window.compact && window.view === "month" ? window.mirror.write(window.day, "monthShort") + " " + window.day.slice(0, 4) : window.compact && window.view === "day" ? window.mirror.write(window.day, "weekday") + ", " + window.mirror.write(window.day, "short") : window.heading; color: Theme.text; font.pixelSize: window.compact ? 14 : 17; font.weight: Font.DemiBold }
+        anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 10 : 18); rightMargin: window.compact ? 10 : 16; topMargin: 12; bottomMargin: window.compact ? 14 + Theme.px(50) : 12 }
+        Text { id: head; x: window.compact ? 78 : 2; width: parent.width - x - tools.width - 8; height: Theme.px(30); elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter; text: window.compact && window.view === "month" ? window.mirror.write(window.day, "monthShort") + " " + window.day.slice(0, 4) : window.compact && window.view === "day" ? window.mirror.write(window.day, "weekday") + ", " + window.mirror.write(window.day, "short") : window.heading; color: Theme.text; font.pixelSize: Theme.px(window.compact ? 14 : 17); font.weight: Font.DemiBold }
         Row {
             id: tools
             anchors.right: parent.right
             y: 1
             spacing: 2
-            GlyphButton { glyph: "chevron-left"; size: 20; label: qsTr("Before"); onClicked: window.turn(-1) }
-            PillButton { visible: !window.compact; implicitHeight: 28; text: qsTr("Today"); onClicked: { window.go(window.mirror.today); window.rest(); } }
+            GlyphButton { glyph: "chevron-left"; size: Theme.px(20); label: qsTr("Before"); onClicked: window.turn(-1) }
+            PillButton { visible: !window.compact; implicitHeight: Theme.px(28); text: qsTr("Today"); onClicked: { window.go(window.mirror.today); window.rest(); } }
             GlyphButton { visible: window.compact; glyph: "today"; label: qsTr("Today"); onClicked: window.go(window.mirror.today) }
-            GlyphButton { glyph: "chevron-right"; size: 20; label: qsTr("After"); onClicked: window.turn(1) }
+            GlyphButton { glyph: "chevron-right"; size: Theme.px(20); label: qsTr("After"); onClicked: window.turn(1) }
             Item { visible: !window.compact; width: 10; height: 1 }
             Rectangle {
                 visible: !window.compact
                 width: choices.width + 4
-                height: 28
-                radius: 14
+                height: Theme.px(28)
+                radius: height / 2
                 color: Theme.action
                 Row {
                     id: choices
                     x: 2
-                    y: 2
+                    y: (parent.height - height) / 2
                     Repeater {
                         model: window.views
                         Rectangle {
@@ -344,8 +344,8 @@ Window {
                             required property var modelData
                             readonly property bool on: window.view === modelData.key
                             width: label.width + 22
-                            height: 24
-                            radius: 12
+                            height: Theme.px(24)
+                            radius: height / 2
                             color: on ? Qt.alpha(Theme.accent, Theme.dark ? 0.34 : 0.22) : press.containsMouse ? Theme.hover : "transparent"
                             Behavior on color { ColorAnimation { duration: Theme.quick } }
                             border.width: activeFocus ? 2 : 0
@@ -356,7 +356,7 @@ Window {
                             Accessible.onPressAction: window.open(modelData.key)
                             Keys.onReturnPressed: window.open(modelData.key)
                             Keys.onSpacePressed: window.open(modelData.key)
-                            Text { id: label; anchors.centerIn: parent; text: one.modelData.name; color: Theme.text; font.pixelSize: 12; font.weight: one.on ? Font.DemiBold : Font.Normal }
+                            Text { id: label; anchors.centerIn: parent; text: one.modelData.name; color: Theme.text; font.pixelSize: Theme.px(12); font.weight: one.on ? Font.DemiBold : Font.Normal }
                             MouseArea { id: press; anchors.fill: parent; hoverEnabled: true; onClicked: window.open(one.modelData.key) }
                         }
                     }
@@ -366,14 +366,14 @@ Window {
             GlyphButton { visible: window.compact; glyph: "visibility"; label: qsTr("Calendars"); onClicked: drawer.open = true }
             GlyphButton { glyph: "search"; label: qsTr("Search"); onClicked: search.open = true }
             GlyphButton { visible: !window.compact; glyph: "settings"; label: qsTr("Preferences"); onClicked: preferences.open = true }
-            GlyphButton { glyph: "add"; size: 21; tint: Theme.accent; label: qsTr("New event"); onClicked: window.create(window.day) }
+            GlyphButton { glyph: "add"; size: Theme.px(21); tint: Theme.accent; label: qsTr("New event"); onClicked: window.create(window.day) }
         }
         Rectangle { // what has to be known or decided
             id: bar
             readonly property var one: window.troubles[0] ?? null
             property var last: ({ text: "", actions: [] })
             onOneChanged: if (one) last = one
-            y: 40
+            y: 10 + Theme.px(30)
             width: parent.width
             height: one ? inside.height + 16 : 0
             Behavior on height { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
@@ -384,15 +384,15 @@ Window {
             border.color: Qt.alpha(Theme.warning, 0.35)
             Accessible.role: Accessible.AlertMessage
             Accessible.name: last.text
-            Glyph { x: 12; y: 10; size: 18; name: "warning"; color: Theme.warning }
+            Glyph { x: 12; y: 10; size: Theme.px(18); name: "warning"; color: Theme.warning }
             Flow {
                 id: inside
-                x: 40
+                x: 22 + Theme.px(18)
                 y: 8
-                width: parent.width - 80
+                width: parent.width - x - 12 - Theme.px(28)
                 spacing: 8
-                Text { width: Math.min(implicitWidth, inside.width); height: Math.max(implicitHeight, 24); verticalAlignment: Text.AlignVCenter; wrapMode: Text.Wrap; lineHeight: 1.12; text: bar.last.text + (window.troubles.length > 1 ? " " + qsTr("(and %n more)", "", window.troubles.length - 1) : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 12 }
-                Repeater { model: bar.last.actions; PillButton { required property var modelData; implicitHeight: 24; danger: modelData.danger === true; text: modelData.name; onClicked: modelData.act() } }
+                Text { width: Math.min(implicitWidth, inside.width); height: Math.max(implicitHeight, Theme.px(24)); verticalAlignment: Text.AlignVCenter; wrapMode: Text.Wrap; lineHeight: 1.12; text: bar.last.text + (window.troubles.length > 1 ? " " + qsTr("(and %n more)", "", window.troubles.length - 1) : ""); textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(12) }
+                Repeater { model: bar.last.actions; PillButton { required property var modelData; implicitHeight: Theme.px(24); danger: modelData.danger === true; text: modelData.name; onClicked: modelData.act() } }
             }
             GlyphButton { visible: !!bar.last.close; anchors { right: parent.right; rightMargin: 6 } y: 5; glyph: "close"; label: qsTr("I saw it"); onClicked: bar.last.close() }
         }
@@ -427,7 +427,7 @@ Window {
         visible: window.compact
         enabled: !window.sheetOpen
         anchors { bottom: parent.bottom; bottomMargin: 7; horizontalCenter: parent.horizontalCenter }
-        height: 50
+        height: Theme.px(50)
         spacing: 4
         Repeater {
             model: window.views
@@ -435,8 +435,8 @@ Window {
                 id: narrow
                 required property var modelData
                 readonly property bool on: window.view === modelData.key
-                width: Math.min(120, (window.width - 28) / 4)
-                height: 50
+                width: Math.min(Theme.px(120), (window.width - 28) / 4)
+                height: Theme.px(50)
                 radius: 11
                 color: on ? Qt.alpha(Theme.accent, Theme.dark ? 0.24 : 0.16) : "transparent"
                 border.width: activeFocus ? 2 : 0
@@ -447,13 +447,13 @@ Window {
                 Accessible.onPressAction: window.open(modelData.key)
                 Keys.onReturnPressed: window.open(modelData.key)
                 Keys.onSpacePressed: window.open(modelData.key)
-                Glyph { anchors.horizontalCenter: parent.horizontalCenter; y: 7; size: 20; name: narrow.modelData.glyph; color: narrow.on ? Theme.accent : Theme.dim }
-                Text { width: parent.width - 6; x: 3; y: 30; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: narrow.modelData.name; color: narrow.on ? Theme.text : Theme.dim; font.pixelSize: 11 }
+                Glyph { anchors.horizontalCenter: parent.horizontalCenter; y: Theme.px(7); size: Theme.px(20); name: narrow.modelData.glyph; color: narrow.on ? Theme.accent : Theme.dim }
+                Text { width: parent.width - 6; x: 3; y: Theme.px(30); horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: narrow.modelData.name; color: narrow.on ? Theme.text : Theme.dim; font.pixelSize: Theme.px(11) }
                 MouseArea { anchors.fill: parent; onClicked: window.open(narrow.modelData.key) }
             }
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 2.5 + Theme.px(15); window: window }
 
     Item { // the calendars over a narrow window
         id: drawer
@@ -471,7 +471,7 @@ Window {
         Rectangle {
             x: parent.width - width * drawer.shown - 8
             y: 8
-            width: 252
+            width: Math.min(parent.width - 16, Theme.px(252))
             height: parent.height - 16
             radius: 16
             opacity: drawer.shown
@@ -487,15 +487,15 @@ Window {
         z: 50
         x: Math.min(window.carriedAt.x + 8, window.width - width - 4)
         y: window.carriedAt.y - 12
-        width: Math.min(200, its.implicitWidth + 34)
-        height: 24
-        radius: 12
+        width: Math.min(Theme.px(200), its.implicitWidth + 34)
+        height: Theme.px(24)
+        radius: height / 2
         color: Theme.popup
         border.color: window.carried?.color ?? Theme.line
         opacity: window.spot ? 1 : 0.7
-        Text { id: its; x: 14; width: parent.width - 24; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: (window.spot?.minutes ?? -1) >= 0 ? window.mirror.clock(window.spot.minutes) + "  " + (window.carried?.title ?? "") : window.carried?.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 11 }
+        Text { id: its; x: 14; width: parent.width - 24; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: (window.spot?.minutes ?? -1) >= 0 ? window.mirror.clock(window.spot.minutes) + "  " + (window.carried?.title ?? "") : window.carried?.title ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(11) }
     }
-    Toast { id: note; z: 60; lift: window.compact ? 70 : 24 }
+    Toast { id: note; z: 60; lift: window.compact ? 20 + Theme.px(50) : 24 }
     EventSheet { id: event; app: window; z: 10 }
     TaskSheet { id: task; app: window; z: 10 }
     CalendarSheet { id: calendar; app: window; z: 10 }

@@ -43,7 +43,7 @@ Sheet {
         kind === "password" ? app.mirror.act("SetPassword", [account.id, password.text], done) : app.mirror.tell("AddAccount", { kind: kind, url: url.text.trim(), user: user.text.trim(), password: password.text, name: name.text.trim(), plain: plain }, done);
     }
     Connections { target: sheet.app.mirror; function onFailed() { sheet.busy = false; } }
-    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: 12 }
+    component Words: Text { width: parent.width; wrapMode: Text.Wrap; lineHeight: 1.12; color: Theme.dim; font.pixelSize: Theme.px(12) }
     Words {
         text: sheet.kind === "ics" ? qsTr("The address of an .ics file, like the ones for holidays, for a team, or the “secret address in iCal format” of a Google calendar. It is read every hour and can't be changed from here.")
             : sheet.kind === "password" ? sheet.account.problem ?? ""
